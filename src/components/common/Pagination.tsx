@@ -39,7 +39,7 @@ export function Pagination({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Página anterior"
-        className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+        className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
       >
         <FiChevronLeft />
       </button>
@@ -55,9 +55,9 @@ export function Pagination({
             onClick={() => onPageChange(page)}
             aria-current={page === currentPage ? "page" : undefined}
             className={cn(
-              "focus-ring flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium transition-colors",
+              "focus-ring flex h-11 w-11 items-center justify-center rounded-full text-base font-medium transition-colors",
               page === currentPage
-                ? "bg-primary text-white"
+                ? "bg-action text-white"
                 : "border border-border text-foreground hover:border-primary hover:text-primary"
             )}
           >
@@ -70,7 +70,7 @@ export function Pagination({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Página siguiente"
-        className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+        className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
       >
         <FiChevronRight />
       </button>

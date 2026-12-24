@@ -1,6 +1,6 @@
 import { FiSearch, FiX } from "react-icons/fi";
 import type { CatalogCategory, ItemType } from "@/types/product";
-import { ENABLED_CATEGORIES, SORT_OPTIONS, type SortOption } from "@/config/catalog";
+import { SORT_OPTIONS, SUPPORT_CATEGORIES, type SortOption } from "@/config/catalog";
 import { formatCOP } from "@/utils/formatPrice";
 import { Input } from "@/components/common/Input";
 import { Select } from "@/components/common/Select";
@@ -31,12 +31,12 @@ export function Filters({
   onReset,
 }: FiltersProps) {
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-border bg-background p-6">
+    <div className="flex flex-col gap-6 rounded-[14px] border border-border bg-background p-6">
       <div className="flex items-center justify-between">
         <h3 className="font-display text-lg font-semibold">Filtros</h3>
         <button
           onClick={onReset}
-          className="focus-ring flex items-center gap-1 text-sm text-foreground-muted hover:text-primary"
+          className="focus-ring flex items-center gap-1 text-[15px] text-foreground-muted hover:text-primary"
         >
           <FiX size={14} /> Limpiar
         </button>
@@ -54,7 +54,7 @@ export function Filters({
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm font-medium text-foreground">Tipo</legend>
+        <legend className="mb-1 text-[15px] font-medium text-foreground">Tipo</legend>
         {/* "Todos" arriba, Servicios/Productos abajo en 2 columnas: en fila
             única (flex-1) el texto "Productos" no cabía en los ~230px del
             panel de filtros y la fila se salía de la tarjeta. */}
@@ -63,7 +63,7 @@ export function Filters({
             <button
               key={type}
               onClick={() => onChange({ type })}
-              className={`focus-ring rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
+              className={`focus-ring min-h-11 !rounded-[10px] border px-3 py-2 text-[15px] font-medium transition-colors ${
                 type === "todos" ? "col-span-2" : ""
               } ${
                 filters.type === type
@@ -85,7 +85,7 @@ export function Filters({
         }
         options={[
           { label: "Todas las categorías", value: "todas" },
-          ...ENABLED_CATEGORIES.map((cat) => ({
+          ...SUPPORT_CATEGORIES.map((cat) => ({
             label: cat.name,
             value: cat.slug,
           })),
@@ -105,11 +105,12 @@ export function Filters({
       )}
 
       <div>
-        <label className="mb-2 flex items-center justify-between text-sm font-medium text-foreground">
+        <label htmlFor="precio-maximo" className="mb-2 flex items-center justify-between text-[15px] font-medium text-foreground">
           <span>Precio máximo</span>
           <span className="text-primary">{formatCOP(filters.maxPrice)}</span>
         </label>
         <input
+          id="precio-maximo"
           type="range"
           min={0}
           max={maxPriceLimit}

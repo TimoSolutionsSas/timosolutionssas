@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiCheck, FiClock, FiShield, FiTag } from "react-icons/fi";
 import { SEO } from "@/components/common/SEO";
@@ -12,10 +11,10 @@ import { productRepository } from "@/services/productRepository";
 import { CATEGORY_LABELS } from "@/config/catalog";
 import { formatItemPrice } from "@/utils/formatPrice";
 import { whatsAppUrlForItem, whatsAppUrlForPurchase } from "@/utils/whatsapp";
-import { fadeUp, staggerContainer } from "@/animations/variants";
+import { IconoCategoria } from "@/components/product/IconoCategoria";
 import { NotFound } from "@/pages/NotFound";
 
-export function ProductDetail() {
+export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
   const item = slug ? productRepository.getBySlug(slug) : undefined;
 
@@ -23,6 +22,7 @@ export function ProductDetail() {
 
   const related = productRepository.getRelated(item, 4);
   const isService = item.type === "servicio";
+  const esPaginaWeb = item.category === "paginas-web";
 
   return (
     <>
@@ -33,83 +33,86 @@ export function ProductDetail() {
         type="product"
       />
 
-      <section className="pb-16 pt-32">
+      <section className="pb-16 pt-8 md:pt-10">
         <div className="container-page">
           <Breadcrumbs
-            items={[
-              { label: "Catálogo", path: "/catalogo" },
-              {
-                label: CATEGORY_LABELS[item.category],
-                path: `/catalogo?categoria=${item.category}`,
-              },
-              { label: item.name },
-            ]}
+            items={
+              esPaginaWeb
+                ? [
+                    { label: "Servicios", path: "/servicios" },
+                    { label: "Páginas web", path: "/servicios/paginas-web" },
+                    { label: item.name },
+                  ]
+                : [
+                    { label: "Soporte técnico", path: "/catalogo" },
+                    {
+                      label: CATEGORY_LABELS[item.category],
+                      path: `/catalogo?categoria=${item.category}`,
+                    },
+                    { label: item.name },
+                  ]
+            }
           />
 
           <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-2">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
+            <div
             >
-              <Gallery images={item.images} name={item.name} />
-            </motion.div>
+              <Gallery
+                images={item.images}
+                name={item.name}
+                icono={<IconoCategoria categoria={item.category} size={96} />}
+              />
+            </div>
 
-            <motion.div
-              variants={staggerContainer(0.08)}
-              initial="hidden"
-              animate="visible"
+            <div
               className="flex flex-col gap-5"
             >
-              <motion.div variants={fadeUp} className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Badge variant={isService ? "primary" : "accent"}>
                   {isService ? "Servicio" : "Producto"}
                 </Badge>
                 {item.isNew && <Badge variant="success">Nuevo</Badge>}
-                {item.isBestSeller && <Badge variant="muted">Más vendido</Badge>}
+                {item.isBestSeller && <Badge variant="muted">Más pedido</Badge>}
                 {!item.available && <Badge variant="error">No disponible</Badge>}
-              </motion.div>
+              </div>
 
-              <motion.h1
-                variants={fadeUp}
-                className="font-display text-3xl font-bold sm:text-4xl"
+              <h1
+                className="titulo-2"
               >
                 {item.name}
-              </motion.h1>
+              </h1>
 
-              <motion.div variants={fadeUp} className="flex items-center gap-3">
-                <span className="font-display text-3xl font-bold text-primary">
+              <div className="flex items-center gap-3">
+                <span className="font-display text-3xl font-semibold">
                   {formatItemPrice(item)}
                 </span>
-                <span className="text-sm text-foreground-muted">
-                  SKU {item.sku}
+                <span className="text-[15px] text-foreground-muted">
+                  Código {item.sku}
                 </span>
-              </motion.div>
+              </div>
 
               {item.priceNote && (
-                <motion.p
-                  variants={fadeUp}
-                  className="rounded-xl bg-background-alt px-4 py-3 text-sm text-foreground-muted"
+                <p
+                  className="rounded-xl bg-background-alt px-4 py-3 text-[15px] text-foreground-muted"
                 >
                   {item.priceNote}
-                </motion.p>
+                </p>
               )}
 
-              <motion.p variants={fadeUp} className="text-foreground-muted">
+              <p className="text-foreground-muted">
                 {item.description}
-              </motion.p>
+              </p>
 
-              <motion.ul variants={fadeUp} className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-2">
                 {item.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm">
+                  <li key={feature} className="flex items-start gap-2 text-[15px]">
                     <FiCheck className="mt-0.5 shrink-0 text-success" />
                     <span>{feature}</span>
                   </li>
                 ))}
-              </motion.ul>
+              </ul>
 
-              <motion.div
-                variants={fadeUp}
+              <div
                 className="grid grid-cols-1 gap-3 sm:grid-cols-2"
               >
                 {isService ? (
@@ -118,10 +121,10 @@ export function ProductDetail() {
                       <div className="flex items-center gap-3 rounded-xl border border-border p-3">
                         <FiClock className="shrink-0 text-primary" />
                         <div>
-                          <p className="text-xs text-foreground-muted">
+                          <p className="text-[14px] text-foreground-muted">
                             Tiempo estimado
                           </p>
-                          <p className="text-sm font-medium">{item.duration}</p>
+                          <p className="text-[15px] font-medium">{item.duration}</p>
                         </div>
                       </div>
                     )}
@@ -129,8 +132,8 @@ export function ProductDetail() {
                       <div className="flex items-center gap-3 rounded-xl border border-border p-3">
                         <FiShield className="shrink-0 text-primary" />
                         <div>
-                          <p className="text-xs text-foreground-muted">Garantía</p>
-                          <p className="text-sm font-medium">{item.warranty}</p>
+                          <p className="text-[14px] text-foreground-muted">Garantía</p>
+                          <p className="text-[15px] font-medium">{item.warranty}</p>
                         </div>
                       </div>
                     )}
@@ -141,8 +144,8 @@ export function ProductDetail() {
                       <div className="flex items-center gap-3 rounded-xl border border-border p-3">
                         <FiTag className="shrink-0 text-primary" />
                         <div>
-                          <p className="text-xs text-foreground-muted">Marca</p>
-                          <p className="text-sm font-medium">{item.brand}</p>
+                          <p className="text-[14px] text-foreground-muted">Marca</p>
+                          <p className="text-[15px] font-medium">{item.brand}</p>
                         </div>
                       </div>
                     )}
@@ -150,23 +153,23 @@ export function ProductDetail() {
                       <div className="flex items-center gap-3 rounded-xl border border-border p-3">
                         <FiShield className="shrink-0 text-primary" />
                         <div>
-                          <p className="text-xs text-foreground-muted">Garantía</p>
-                          <p className="text-sm font-medium">{item.warranty}</p>
+                          <p className="text-[14px] text-foreground-muted">Garantía</p>
+                          <p className="text-[15px] font-medium">{item.warranty}</p>
                         </div>
                       </div>
                     )}
                   </>
                 )}
-              </motion.div>
+              </div>
 
-              {isService && item.category !== "paginas-web" && (
-                <motion.p variants={fadeUp} className="text-sm text-foreground-muted">
+              {isService && !esPaginaWeb && (
+                <p className="text-[15px] text-foreground-muted">
                   Si tu equipo es un portátil, recuerda traerlo junto con su
                   cargador.
-                </motion.p>
+                </p>
               )}
 
-              <motion.div variants={fadeUp} className="flex flex-col gap-3 pt-2 sm:flex-row">
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <a
                   href={whatsAppUrlForPurchase(item)}
                   target="_blank"
@@ -192,8 +195,8 @@ export function ProductDetail() {
                     Preguntar algo antes
                   </Button>
                 </a>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -10,7 +10,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={selectId} className="text-sm font-medium text-foreground">
+        <label htmlFor={selectId} className="text-[16px] font-medium text-foreground">
           {label}
         </label>
         <div className="relative">
@@ -19,8 +19,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             aria-invalid={Boolean(error)}
             className={cn(
-              "focus-ring w-full appearance-none rounded-xl border bg-background px-4 py-3 pr-10 text-foreground transition-colors",
-              error ? "border-error" : "border-border focus-visible:border-primary",
+              "focus-ring w-full appearance-none !rounded-[10px] border bg-background px-4 py-3 pr-10 text-foreground transition-colors",
+              error ? "border-error" : "border-foreground/35 focus-visible:border-primary",
               className
             )}
             {...rest}
@@ -36,7 +36,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             aria-hidden
           />
         </div>
-        {error && <p className="text-sm text-error">{error}</p>}
+        {error && <p className="text-[15px] text-error">{error}</p>}
       </div>
     );
   }

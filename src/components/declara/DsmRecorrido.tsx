@@ -111,7 +111,7 @@ export function DsmRecorrido() {
           <h2 className="font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
             Ocho momentos de una declaración, resueltos
           </h2>
-          <p className="mt-4 font-sans text-[15px] leading-relaxed text-[#3f5063]">
+          <p className="mt-4 font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
             Cada pantalla responde una pregunta concreta que hoy deja a la gente atascada. Toca
             cualquiera para verla.
           </p>
@@ -130,7 +130,7 @@ export function DsmRecorrido() {
               aria-selected={i === activa}
               onClick={() => setActiva(i)}
               className={cn(
-                "focus-ring shrink-0 rounded-full px-4 py-2 font-sans text-[13px] font-medium transition-colors",
+                "focus-ring shrink-0 rounded-full px-4 py-2 font-sans text-[15px] font-medium transition-colors",
                 i === activa
                   ? "bg-[#0a2a5e] text-white"
                   : "bg-white text-[#3f5063] ring-1 ring-[#d8e0e9] hover:ring-[#0a2a5e]/40"
@@ -163,8 +163,8 @@ export function DsmRecorrido() {
                 «{parada.pregunta}»
               </p>
               <div className="my-5 h-px w-14 bg-[#b9c6d4]" />
-              <p className="font-sans text-[14.5px] leading-relaxed text-[#3f5063]">{parada.cuerpo}</p>
-              <p className="mt-6 font-sans text-[12px] text-[#7c8b9c]">
+              <p className="font-sans text-[16.5px] leading-relaxed text-[#3f5063]">{parada.cuerpo}</p>
+              <p className="mt-6 font-sans text-[14px] text-[#7c8b9c]">
                 Pantalla {activa + 1} de {PARADAS.length} · representación ilustrativa, cifras de
                 ejemplo
               </p>

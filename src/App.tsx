@@ -1,24 +1,28 @@
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { MotionConfig } from "framer-motion";
 import { ToastProvider } from "@/components/common/Toast";
+import { TransicionPunto } from "@/components/common/TransicionPunto";
 import { AppRoutes } from "@/routes";
+import { useSinMovimiento } from "@/utils/movimiento";
 
 /**
  * El build genera el HTML de cada ruta ya renderizado (ver
  * scripts/prerender.mjs), así que al abrir el sitio el contenido se ve antes
- * incluso de que cargue React. Por eso ya no hay pantalla de carga inicial con
- * temporizador: taparía algo que el visitante ya está viendo. InitialLoader
- * sigue en uso como fallback de <Suspense> en las rutas que van en chunk
- * aparte (ver src/routes.tsx).
+ * incluso de que cargue React. Por eso no hay pantalla de carga inicial.
  */
 export default function App() {
+  const quieto = useSinMovimiento();
   return (
     <HelmetProvider>
-      <ToastProvider>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
-          <AppRoutes />
-        </BrowserRouter>
-      </ToastProvider>
+      <MotionConfig reducedMotion={quieto ? "always" : "never"}>
+        <ToastProvider>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
+            <TransicionPunto />
+            <AppRoutes />
+          </BrowserRouter>
+        </ToastProvider>
+      </MotionConfig>
     </HelmetProvider>
   );
 }

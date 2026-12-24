@@ -1,44 +1,53 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useId, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 import type { FAQ } from "@/types/content";
 import { cn } from "@/utils/cn";
 
+/**
+ * Las respuestas están siempre en el HTML, aunque se vean cerradas: así las
+ * lee un buscador y se encuentran con Ctrl+F al abrirlas.
+ */
 export function FAQAccordion({ faqs }: { faqs: FAQ[] }) {
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
+  const base = useId();
 
   return (
-    <div className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-background">
+    <div className="divide-y divide-border border-y border-border">
       {faqs.map((faq) => {
         const isOpen = openId === faq.id;
+        const idRespuesta = `${base}-${faq.id}`;
         return (
           <div key={faq.id}>
-            <button
-              onClick={() => setOpenId(isOpen ? null : faq.id)}
-              aria-expanded={isOpen}
-              className="focus-ring flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-            >
-              <span className="font-medium text-foreground">{faq.question}</span>
-              <FiPlus
-                className={cn(
-                  "shrink-0 text-primary transition-transform duration-300",
-                  isOpen && "rotate-45"
-                )}
-              />
-            </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-6 pb-5 text-foreground-muted">{faq.answer}</p>
-                </motion.div>
+            <h3>
+              <button
+                type="button"
+                onClick={() => setOpenId(isOpen ? null : faq.id)}
+                aria-expanded={isOpen}
+                aria-controls={idRespuesta}
+                className="focus-ring flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-semibold transition-colors hover:text-primary"
+              >
+                {faq.question}
+                <FiPlus
+                  size={22}
+                  aria-hidden
+                  className={cn(
+                    "shrink-0 text-primary transition-transform duration-300",
+                    isOpen && "rotate-45"
+                  )}
+                />
+              </button>
+            </h3>
+            <div
+              id={idRespuesta}
+              className={cn(
+                "grid transition-[grid-template-rows,visibility] duration-300 ease-out",
+                isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
               )}
-            </AnimatePresence>
+            >
+              <p className="overflow-hidden text-foreground-muted">
+                <span className="block max-w-[68ch] pb-6 leading-relaxed">{faq.answer}</span>
+              </p>
+            </div>
           </div>
         );
       })}

@@ -1,21 +1,36 @@
-import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { FiFilter, FiX } from "react-icons/fi";
 import { SEO } from "@/components/common/SEO";
-import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
+import { EnlaceWhatsApp } from "@/components/common/EnlaceWhatsApp";
 import { Pagination } from "@/components/common/Pagination";
 import { ProductCard } from "@/components/product/Card";
 import { Filters, type CatalogFiltersState } from "@/components/product/Filters";
 import { productRepository } from "@/services/productRepository";
 import { MAX_PRICE_RANGE, type SortOption } from "@/config/catalog";
 import { useDebounce } from "@/hooks/useDebounce";
-import { fadeUp, staggerContainer } from "@/animations/variants";
+import benefits from "@/data/benefits.json";
+import faqs from "@/data/faqs.json";
+import { Preguntas } from "@/components/shared/Preguntas";
 import type { CatalogCategory, ItemType } from "@/types/product";
 
 const PAGE_SIZE = 12;
 
-export function Catalog() {
+const MENSAJE_SOPORTE = "Hola, necesito soporte técnico para mi computador.";
+
+/** Soporte técnico, repuestos y licencias. Conserva la dirección /catalogo. */
+export default function Catalog() {
+  const [searchParams] = useSearchParams();
+  // Enlaces anteriores al catálogo de páginas web. Se decide aquí, antes de
+  // montar los filtros, porque ellos reescriben los parámetros de la dirección.
+  if (searchParams.get("categoria") === "paginas-web") {
+    return <Navigate to="/servicios/paginas-web" replace />;
+  }
+  return <SoporteTecnico />;
+}
+
+function SoporteTecnico() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [filters, setFilters] = useState<CatalogFiltersState>({
@@ -27,6 +42,7 @@ export function Catalog() {
     sort: (searchParams.get("orden") as SortOption) || "best-sellers",
   });
   const [page, setPage] = useState(Number(searchParams.get("pagina")) || 1);
+  const resultados = useRef<HTMLDivElement>(null);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   const debouncedSearch = useDebounce(filters.search, 300);
@@ -34,14 +50,17 @@ export function Catalog() {
 
   const filteredItems = useMemo(
     () =>
-      productRepository.getAll({
-        type: filters.type === "todos" ? undefined : filters.type,
-        category: filters.category === "todas" ? undefined : filters.category,
-        brand: filters.brand === "todas" ? undefined : filters.brand,
-        maxPrice: filters.maxPrice,
-        search: debouncedSearch,
-        sort: filters.sort,
-      }),
+      productRepository
+        .getAll({
+          type: filters.type === "todos" ? undefined : filters.type,
+          category: filters.category === "todas" ? undefined : filters.category,
+          brand: filters.brand === "todas" ? undefined : filters.brand,
+          maxPrice: filters.maxPrice,
+          search: debouncedSearch,
+          sort: filters.sort,
+        })
+        // Las páginas web tienen su propia sección en /servicios/paginas-web.
+        .filter((item) => item.category !== "paginas-web"),
     [
       filters.type,
       filters.category,
@@ -102,23 +121,20 @@ export function Catalog() {
   return (
     <>
       <SEO
-        title="Catálogo"
-        description="Explora nuestro catálogo de servicios técnicos y productos: mantenimiento, actualización de hardware, repuestos, software y licencias."
+        title="Soporte técnico, repuestos y licencias"
+        description="Mantenimiento, reparación y mejora de computadores en Chía y la Sabana de Bogotá. Repuestos, memorias, discos SSD y licencias con precios de referencia."
         path="/catalogo"
       />
 
-      <section className="bg-hero-gradient pb-14 pt-32 text-white">
-        <div className="container-page">
-          <Breadcrumbs items={[{ label: "Catálogo" }]} />
-          <h1 className="mt-6 font-display text-4xl font-bold sm:text-5xl">
-            Catálogo de servicios y productos
-          </h1>
-          <p className="mt-3 max-w-xl text-white/75">
-            Filtra por tipo, categoría, marca o precio para encontrar
-            exactamente lo que necesitas.
-          </p>
-        </div>
-      </section>
+      <EncabezadoPagina
+        migas={[{ label: "Soporte técnico" }]}
+        titulo="Soporte técnico para tu computador"
+        entradilla="Mantenimiento, mejoras, repuestos y licencias en Chía y la Sabana de Bogotá. La revisión básica no tiene costo."
+      >
+        <EnlaceWhatsApp mensaje={MENSAJE_SOPORTE} className="mt-7">
+          Pedir una revisión
+        </EnlaceWhatsApp>
+      </EncabezadoPagina>
 
       <section className="section-y">
         <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-[280px_1fr]">
@@ -134,55 +150,65 @@ export function Catalog() {
             </div>
           </aside>
 
-          <div>
+          <div ref={resultados} className="scroll-mt-24">
             <div className="mb-6 flex items-center justify-between lg:justify-end">
               <button
                 onClick={() => setIsMobileFiltersOpen(true)}
-                className="focus-ring flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium lg:hidden"
+                className="focus-ring flex min-h-11 items-center gap-2 !rounded-[10px] border border-foreground/25 px-4 font-medium lg:hidden"
               >
                 <FiFilter size={16} /> Filtros
               </button>
-              <p className="text-sm text-foreground-muted">
+              <p className="text-foreground-muted" aria-live="polite">
                 {filteredItems.length}{" "}
                 {filteredItems.length === 1 ? "resultado" : "resultados"}
               </p>
             </div>
 
             {paginatedItems.length === 0 ? (
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border py-20 text-center">
+              <div className="flex flex-col items-center gap-3 rounded-[14px] border border-dashed border-border py-20 text-center">
                 <p className="font-display text-lg font-semibold">
                   No encontramos resultados
                 </p>
                 <p className="text-foreground-muted">
-                  Prueba ajustando o restableciendo los filtros.
+                  Quita algún filtro o prueba con otra palabra.
                 </p>
               </div>
             ) : (
-              <motion.div
-                key={`${currentPage}-${filters.type}-${filters.category}-${filters.brand}-${filters.maxPrice}-${filters.sort}-${debouncedSearch}`}
-                variants={staggerContainer(0.06)}
-                initial="hidden"
-                animate="visible"
-                className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
-              >
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {paginatedItems.map((item) => (
-                  <motion.div key={item.id} variants={fadeUp}>
-                    <ProductCard item={item} />
-                  </motion.div>
+                  <ProductCard key={item.id} item={item} />
                 ))}
-              </motion.div>
+              </div>
             )}
 
             <div className="mt-10">
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onPageChange={setPage}
+                onPageChange={(nueva) => {
+                  setPage(nueva);
+                  resultados.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
               />
             </div>
           </div>
         </div>
       </section>
+
+      <section className="section-y bg-background-alt">
+        <div className="container-page">
+          <h2 className="titulo-2 max-w-[20ch]">Cómo atendemos tu equipo</h2>
+          <dl className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {benefits.map((b) => (
+              <div key={b.id} className="border-t-2 border-primary/60 pt-5">
+                <dt className="text-xl font-semibold leading-snug">{b.title}</dt>
+                <dd className="mt-2 leading-relaxed text-foreground-muted">{b.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <Preguntas titulo="Preguntas sobre soporte técnico" faqs={faqs} />
 
       {isMobileFiltersOpen && (
         <div className="fixed inset-0 z-[95] flex lg:hidden">

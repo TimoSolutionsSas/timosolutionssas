@@ -1,11 +1,18 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FiZoomIn } from "react-icons/fi";
 import { ImageWithFallback } from "@/components/common/ImageWithFallback";
 import { Modal } from "@/components/common/Modal";
 import { assetUrl } from "@/utils/assetUrl";
 import { cn } from "@/utils/cn";
 
-export function Gallery({ images, name }: { images: string[]; name: string }) {
+interface GalleryProps {
+  images: string[];
+  name: string;
+  /** Lo que se dibuja si la ficha no tiene fotos. */
+  icono?: ReactNode;
+}
+
+export function Gallery({ images, name, icono }: GalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const activeImage = images[activeIndex];
@@ -21,7 +28,8 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
         <ImageWithFallback
           src={activeImage}
           alt={name}
-          className="aspect-square w-full object-cover"
+          icon={icono}
+          className={cn("w-full object-cover", activeImage ? "aspect-video" : "aspect-[4/3]")}
         />
         {activeImage && (
           <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-secondary/70 text-white opacity-0 transition-opacity group-hover:opacity-100">

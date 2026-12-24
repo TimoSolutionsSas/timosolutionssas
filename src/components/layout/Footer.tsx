@@ -1,132 +1,116 @@
 import { Link } from "react-router-dom";
-import { FiMail, FiMapPin, FiClock, FiPhone } from "react-icons/fi";
-import { NAV_LINKS, SITE } from "@/config/site";
-import { ENABLED_CATEGORIES, SERVICE_CATEGORY_SLUGS } from "@/config/catalog";
-import { assetUrl } from "@/utils/assetUrl";
+import { FORMULARIO_CONECTADO } from "@/services/contactService";
+import { SITE } from "@/config/site";
+import { SERVICIOS } from "@/data/servicios";
+import { Logo } from "@/components/common/Logo";
 import { SocialLinks } from "@/components/shared/SocialLinks";
+import { BotonPausa } from "@/components/common/BotonPausa";
 import { Newsletter } from "@/components/shared/Newsletter";
 
+const CLASE_ENLACE = "focus-ring inline-block py-1.5 text-white/75 transition-colors hover:text-white";
+const TITULO = "mb-3 text-[17px] font-semibold text-white";
+
 export function Footer() {
-  const serviceCategories = ENABLED_CATEGORIES.filter((c) =>
-    SERVICE_CATEGORY_SLUGS.includes(c.slug)
-  );
+  const telefono = SITE.whatsappNumber.replace(/^57(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
 
   return (
-    <footer className="bg-secondary text-white/80">
-      <div className="container-page grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="sobre-oscuro bg-secondary text-white">
+      <div className="container-page grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.35fr]">
         <div>
-          <Link to="/" className="mb-4 flex items-center gap-3">
-            <img
-              src={assetUrl("/images/logo.png")}
-              alt={SITE.name}
-              className="h-11 w-11 rounded-xl bg-white object-contain p-1"
-            />
-            <span className="font-display text-lg font-bold text-white">
-              TI.MO <span className="text-accent">SOLUTIONS</span>
-            </span>
+          <Link to="/" className="focus-ring inline-block" aria-label="TI.MO SOLUTIONS, inicio">
+            <Logo claro className="h-11 w-auto" />
           </Link>
-          <p className="mb-6 text-sm leading-relaxed text-white/60">
-            {SITE.description}
-          </p>
-          <SocialLinks />
+          <p className="mt-6 max-w-[34ch] leading-relaxed text-white/75">{SITE.lema}</p>
+          <SocialLinks className="mt-6" />
         </div>
 
-        <div>
-          <h4 className="mb-4 font-display text-sm font-semibold uppercase tracking-wide text-white">
-            Navegación
-          </h4>
-          <ul className="flex flex-col gap-2.5 text-sm">
-            {NAV_LINKS.map((link) => (
-              <li key={link.path}>
-                <Link to={link.path} className="text-white/60 hover:text-accent">
-                  {link.label}
+        <nav aria-label="Servicios">
+          <h2 className={TITULO}>Servicios</h2>
+          <ul>
+            {SERVICIOS.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/servicios/${s.slug}`} className={CLASE_ENLACE}>
+                  {s.nombre}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/declarasinmiedo" className="text-white/60 hover:text-accent">
+              <Link to="/catalogo" className={CLASE_ENLACE}>
+                Soporte técnico y repuestos
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <nav aria-label="La empresa">
+          <h2 className={TITULO}>La empresa</h2>
+          <ul>
+            <li>
+              <Link to="/declarasinmiedo" className={CLASE_ENLACE}>
                 DeclaraSinMiedo
               </Link>
             </li>
             <li>
-              <a
-                href={assetUrl("/laptop-3d")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:text-white"
-              >
-                Portátil 3D interactivo ↗
-              </a>
+              <Link to="/nosotros" className={CLASE_ENLACE}>
+                Nosotros
+              </Link>
+            </li>
+            <li>
+              <Link to="/contacto" className={CLASE_ENLACE}>
+                Contacto
+              </Link>
+            </li>
+            <li>
+              <Link to="/laptop-3d" className={CLASE_ENLACE}>
+                Portátil en 3D
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacidad" className={CLASE_ENLACE}>
+                Privacidad y datos
+              </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
         <div>
-          <h4 className="mb-4 font-display text-sm font-semibold uppercase tracking-wide text-white">
-            Servicios
-          </h4>
-          <ul className="flex flex-col gap-2.5 text-sm">
-            {serviceCategories.map((cat) => (
-              <li key={cat.id}>
-                <Link
-                  to={`/catalogo?categoria=${cat.slug}`}
-                  className="text-white/60 hover:text-accent"
-                >
-                  {cat.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="mb-4 font-display text-sm font-semibold uppercase tracking-wide text-white">
-            Contacto
-          </h4>
-          <ul className="mb-6 flex flex-col gap-3 text-sm">
-            <li className="flex items-start gap-2.5">
-              <FiMapPin className="mt-0.5 shrink-0 text-accent" />
-              <span className="text-white/60">{SITE.address.full}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <FiClock className="mt-0.5 shrink-0 text-accent" />
-              <span className="text-white/60">{SITE.hours.weekdays}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <FiPhone className="mt-0.5 shrink-0 text-accent" />
+          <h2 className={TITULO}>Escríbenos</h2>
+          <ul>
+            <li>
               <a
                 href={`https://wa.me/${SITE.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/60 hover:text-accent"
+                className={CLASE_ENLACE}
               >
-                +{SITE.whatsappNumber}
+                WhatsApp {telefono}
               </a>
             </li>
-            <li className="flex items-start gap-2.5">
-              <FiMail className="mt-0.5 shrink-0 text-accent" />
-              <a
-                href={`mailto:${SITE.email}`}
-                className="text-white/60 hover:text-accent"
-              >
+            <li>
+              <a href={`mailto:${SITE.email}`} className={CLASE_ENLACE}>
                 {SITE.email}
               </a>
             </li>
+            <li className="py-1.5 text-white/75">{SITE.hours.weekdays}</li>
           </ul>
-          <p className="mb-2 text-sm font-medium text-white">
-            Novedades y promociones
-          </p>
-          <Newsletter />
+          {FORMULARIO_CONECTADO && (
+            <>
+              <p className="mb-2 mt-6 text-[17px] font-semibold">Recibe novedades por correo</p>
+              <Newsletter />
+            </>
+          )}
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/50 sm:flex-row">
+      <div className="border-t border-white/15">
+        <div className="container-page flex flex-col justify-between gap-2 py-6 text-[15px] text-white/70 sm:flex-row sm:items-center sm:pr-28">
           <p>
-            © {new Date().getFullYear()} {SITE.legalName}. Todos los derechos
-            reservados.
+            © {new Date().getFullYear()} {SITE.legalName}
           </p>
-          <p>Chía, Cundinamarca, Colombia</p>
+          <p>
+            {SITE.address.city}, {SITE.address.region}, {SITE.address.country}
+          </p>
+          <BotonPausa className="-ml-3 self-start text-white/80 hover:text-white sm:ml-0 sm:self-auto" />
         </div>
       </div>
     </footer>

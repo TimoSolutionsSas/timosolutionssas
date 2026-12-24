@@ -9,7 +9,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-sm font-medium text-foreground">
+        <label htmlFor={inputId} className="text-[16px] font-medium text-foreground">
           {label}
         </label>
         <textarea
@@ -19,18 +19,18 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : undefined}
           className={cn(
-            "focus-ring w-full resize-none rounded-xl border bg-background px-4 py-3 text-foreground placeholder:text-foreground-muted transition-colors",
-            error ? "border-error" : "border-border focus-visible:border-primary",
+            "focus-ring w-full resize-none !rounded-[10px] border bg-background px-4 py-3 text-foreground placeholder:text-foreground-muted transition-colors",
+            error ? "border-error" : "border-foreground/35 focus-visible:border-primary",
             className
           )}
           {...rest}
         />
         {error ? (
-          <p id={`${inputId}-error`} className="text-sm text-error">
+          <p id={`${inputId}-error`} className="text-[15px] text-error">
             {error}
           </p>
         ) : hint ? (
-          <p className="text-sm text-foreground-muted">{hint}</p>
+          <p className="text-[15px] text-foreground-muted">{hint}</p>
         ) : null}
       </div>
     );

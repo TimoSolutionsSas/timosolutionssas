@@ -9,6 +9,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { Logo } from "@/components/common/Logo";
 import { SEO } from "@/components/common/SEO";
 import { LaptopExperience } from "@/components/lab3d/LaptopExperience";
 import {
@@ -17,8 +18,7 @@ import {
   LAPTOP_PARTS,
   type PartId,
 } from "@/components/lab3d/laptopParts";
-import { assetUrl } from "@/utils/assetUrl";
-import { buildWhatsAppUrl, SITE, WHATSAPP_MESSAGES } from "@/config/site";
+import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from "@/config/site";
 import { cn } from "@/utils/cn";
 
 export default function Laptop3D() {
@@ -53,16 +53,9 @@ export default function Laptop3D() {
         >
           <FiArrowLeft />
           <span className="hidden sm:inline">Volver a</span>
-          <img
-            src={assetUrl("/images/logo.png")}
-            alt={SITE.name}
-            className="h-7 w-7 rounded-md bg-white object-contain p-0.5"
-          />
-          <span className="hidden sm:inline">TI.MO SOLUTIONS</span>
+          <Logo claro className="h-8 w-auto" />
         </Link>
-        <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-          Experiencia 3D · Demo interactiva
-        </span>
+        <span className="text-[15px] font-medium text-white/80">Demostración en 3D</span>
       </header>
 
       {/* Escena 3D + panel */}

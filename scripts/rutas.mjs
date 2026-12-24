@@ -20,12 +20,32 @@ export const DOMINIO = "https://www.timosolutionssas.com";
 /** Rutas fijas. `prioridad` y `frecuencia` solo afectan al sitemap. */
 const FIJAS = [
   { ruta: "/", prioridad: "1.0", frecuencia: "weekly" },
-  { ruta: "/catalogo", prioridad: "0.9", frecuencia: "weekly" },
-  { ruta: "/declarasinmiedo", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "/declarasinmiedo", prioridad: "0.9", frecuencia: "monthly" },
+  { ruta: "/servicios", prioridad: "0.9", frecuencia: "monthly" },
+  { ruta: "/servicios/paginas-web", prioridad: "0.9", frecuencia: "monthly" },
+  { ruta: "/servicios/aplicativos-a-la-medida", prioridad: "0.9", frecuencia: "monthly" },
+  { ruta: "/servicios/agentes-de-ia", prioridad: "0.9", frecuencia: "monthly" },
+  { ruta: "/servicios/videos-con-ia", prioridad: "0.9", frecuencia: "monthly" },
+  { ruta: "/catalogo", prioridad: "0.7", frecuencia: "weekly" },
   { ruta: "/nosotros", prioridad: "0.7", frecuencia: "monthly" },
-  { ruta: "/contacto", prioridad: "0.6", frecuencia: "monthly" },
+  { ruta: "/contacto", prioridad: "0.7", frecuencia: "monthly" },
   { ruta: "/laptop-3d", prioridad: "0.5", frecuencia: "monthly" },
+  { ruta: "/privacidad", prioridad: "0.2", frecuencia: "yearly" },
 ];
+
+/** Las páginas de servicio deben coincidir con las de src/data/servicios.ts. */
+function verificarServicios() {
+  const fuente = readFileSync(resolve(RAIZ, "src/data/servicios.ts"), "utf-8");
+  const enDatos = [...fuente.matchAll(/^    slug: "([^"]+)"/gm)].map((m) => m[1]).sort();
+  const enRutas = FIJAS.map(({ ruta }) => ruta.match(/^\/servicios\/(.+)$/)?.[1])
+    .filter(Boolean)
+    .sort();
+  if (enDatos.join() !== enRutas.join()) {
+    throw new Error(
+      `Los servicios de src/data/servicios.ts (${enDatos}) no coinciden con los de scripts/rutas.mjs (${enRutas}).`,
+    );
+  }
+}
 
 /**
  * Cada producto y servicio visible tiene su propia página de detalle, con su
@@ -54,6 +74,7 @@ function rutasDeCatalogo() {
 }
 
 export function todasLasRutas() {
+  verificarServicios();
   return [...FIJAS, ...rutasDeCatalogo()];
 }
 

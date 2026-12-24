@@ -1088,7 +1088,7 @@
       "Alojamiento gratuito en GitHub con URL propia"
     ],
     "warranty": "Garantía sobre el servicio realizado",
-    "images": ["/images/products/pagina-web-estatica-informativa.jpg"],
+    "images": [],
     "available": true,
     "isNew": false,
     "isBestSeller": false,
@@ -1116,7 +1116,7 @@
       "Alojamiento gratuito en GitHub con URL propia"
     ],
     "warranty": "Garantía sobre el servicio realizado",
-    "images": ["/images/products/pagina-web-estatica-whatsapp-premium.jpg"],
+    "images": [],
     "available": true,
     "isNew": false,
     "isBestSeller": true,
@@ -1146,7 +1146,7 @@
       "Alojamiento gratuito en GitHub con URL propia"
     ],
     "warranty": "Garantía sobre el servicio realizado",
-    "images": ["/images/products/pagina-web-interactiva-personalizada.jpg"],
+    "images": [],
     "available": true,
     "isNew": true,
     "isBestSeller": false,
@@ -1178,7 +1178,7 @@
       "Alojamiento gratuito en GitHub con URL propia"
     ],
     "warranty": "Garantía sobre el servicio realizado",
-    "images": ["/images/products/pagina-web-estatica-con-inventario.jpg"],
+    "images": [],
     "available": true,
     "isNew": false,
     "isBestSeller": false,
@@ -1205,7 +1205,7 @@
       "Alojamiento gratuito en GitHub con URL propia"
     ],
     "warranty": "Garantía sobre el servicio realizado",
-    "images": ["/images/products/pagina-web-carrito-pedido-whatsapp.jpg"],
+    "images": [],
     "available": true,
     "isNew": true,
     "isBestSeller": false,
@@ -1237,7 +1237,7 @@
       "Alojamiento gratuito en GitHub con URL propia"
     ],
     "warranty": "Garantía sobre el servicio realizado",
-    "images": ["/images/products/pagina-web-premium-plano-electrico-3d.jpg"],
+    "images": ["/images/products/plano-electrico-3d.webp"],
     "available": true,
     "isNew": true,
     "isBestSeller": false,

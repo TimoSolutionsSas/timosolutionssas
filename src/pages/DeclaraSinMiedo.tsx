@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiMail } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { Logo } from "@/components/common/Logo";
 import { SEO } from "@/components/common/SEO";
 import { DsmHero } from "@/components/declara/DsmHero";
 import { DsmProblema } from "@/components/declara/DsmProblema";
@@ -9,10 +10,43 @@ import { DsmRecorrido } from "@/components/declara/DsmRecorrido";
 import { DsmProducto } from "@/components/declara/DsmProducto";
 import { DsmConfianza } from "@/components/declara/DsmConfianza";
 import { DsmPrecios } from "@/components/declara/DsmPrecios";
+import { DsmVideos } from "@/components/declara/DsmVideos";
+import { VERSIONES } from "@/components/declara/dsmData";
 import { buildWhatsAppUrl, SITE } from "@/config/site";
-import { assetUrl } from "@/utils/assetUrl";
+import { VIDEOS_DECLARA } from "@/data/videos";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { cn } from "@/utils/cn";
+
+/** El producto, sus precios y sus videos, para los buscadores. */
+const DATOS_ESTRUCTURADOS = {
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "DeclaraSinMiedo",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Windows",
+      description:
+        "Aplicación de escritorio para preparar la declaración de renta de personas naturales en Colombia. Explica cada cifra y funciona sin nube.",
+      url: `${SITE.url}/declarasinmiedo/`,
+      publisher: { "@id": `${SITE.url}/#empresa` },
+      offers: VERSIONES.map((v) => ({
+        "@type": "Offer",
+        name: `Licencia ${v.nombre}`,
+        price: v.precio.replace(/\D/g, ""),
+        priceCurrency: "COP",
+      })),
+    },
+    ...VIDEOS_DECLARA.map((v) => ({
+      "@type": "VideoObject",
+      name: v.titulo,
+      description: v.resumen,
+      thumbnailUrl: `${SITE.url}${v.poster}`,
+      contentUrl: `${SITE.url}${v.src}`,
+      uploadDate: "2026-12-24",
+      duration: v.duracionIso,
+    })),
+  ],
+};
 
 /**
  * Página de producto de DeclaraSinMiedo. Va fuera de MainLayout a propósito:
@@ -28,6 +62,7 @@ export default function DeclaraSinMiedo() {
         title="DeclaraSinMiedo"
         description="Software que hace el 90% mecánico de una declaración de renta en Colombia: lee tus certificados, los cruza contra tu información exógena de la DIAN y calcula tu Formulario 210 explicando cada cifra. Funciona 100% local, sin nube."
         path="/declarasinmiedo"
+        jsonLd={DATOS_ESTRUCTURADOS}
       />
 
       {/* Barra superior */}
@@ -40,21 +75,16 @@ export default function DeclaraSinMiedo() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Link
             to="/"
-            className="focus-ring flex items-center gap-2 font-sans text-[13px] font-medium text-white/70 transition-colors hover:text-white"
+            className="focus-ring flex items-center gap-2 font-sans text-[15px] font-medium text-white/70 transition-colors hover:text-white"
           >
             <FiArrowLeft size={15} />
-            <img
-              src={assetUrl("/images/logo.png")}
-              alt={SITE.name}
-              className="h-6 w-6 rounded bg-white object-contain p-0.5"
-            />
-            <span className="hidden sm:inline">TI.MO SOLUTIONS</span>
+            <Logo claro className="h-7 w-auto sm:h-8" />
           </Link>
 
           <div className="flex items-center gap-2">
             <a
               href="#precios"
-              className="focus-ring hidden rounded-md px-3 py-2 font-sans text-[13px] font-medium text-white/75 transition-colors hover:text-white sm:block"
+              className="focus-ring hidden rounded-md px-3 py-2 font-sans text-[15px] font-medium text-white/75 transition-colors hover:text-white sm:block"
             >
               Precios
             </a>
@@ -64,10 +94,13 @@ export default function DeclaraSinMiedo() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring inline-flex items-center gap-2 rounded-md bg-[#1668d6] px-4 py-2 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-[#1257b4]"
+              className="focus-ring inline-flex items-center gap-2 rounded-md bg-[#1668d6] px-4 py-2 font-sans text-[15px] font-semibold text-white transition-colors hover:bg-[#1257b4]"
             >
-              <FaWhatsapp size={14} />
-              Agendar demostración
+              <FaWhatsapp size={16} aria-hidden />
+              <span>
+                <span className="max-sm:sr-only">Agendar </span>
+                <span className="max-sm:capitalize">demostración</span>
+              </span>
             </a>
           </div>
         </div>
@@ -75,6 +108,7 @@ export default function DeclaraSinMiedo() {
 
       <main>
         <DsmHero />
+        <DsmVideos />
         <DsmProblema />
         <DsmBisagra />
         <DsmRecorrido />
@@ -88,7 +122,7 @@ export default function DeclaraSinMiedo() {
             <h2 className="max-w-[20ch] font-serif text-3xl font-semibold leading-tight text-white sm:text-[40px]">
               La mecánica interna se muestra en demostración
             </h2>
-            <p className="mt-5 max-w-[58ch] font-sans text-[15.5px] leading-relaxed text-[#b8cbe6]">
+            <p className="mt-5 max-w-[58ch] font-sans text-[17px] leading-relaxed text-[#b8cbe6]">
               Los criterios de clasificación y el detalle de la interfaz son el activo diferencial del
               producto, y se enseñan en una demostración controlada. Escríbenos y la agendamos.
             </p>
@@ -100,14 +134,14 @@ export default function DeclaraSinMiedo() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 font-sans text-[14px] font-semibold text-[#071d42] transition-colors hover:bg-[#dce8f8]"
+                className="focus-ring inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 font-sans text-[15.5px] font-semibold text-[#071d42] transition-colors hover:bg-[#dce8f8]"
               >
                 <FaWhatsapp size={16} />
                 Agendar por WhatsApp
               </a>
               <a
                 href={`mailto:${SITE.email}?subject=Demostraci%C3%B3n%20de%20DeclaraSinMiedo`}
-                className="focus-ring inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3 font-sans text-[14px] font-semibold text-white transition-colors hover:border-white/60"
+                className="focus-ring inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3 font-sans text-[15.5px] font-semibold text-white transition-colors hover:border-white/60"
               >
                 <FiMail size={16} />
                 {SITE.email}
@@ -115,15 +149,16 @@ export default function DeclaraSinMiedo() {
             </div>
 
             <div className="mt-16 border-t border-white/15 pt-8">
-              <p className="font-sans text-[13px] leading-relaxed text-[#8fa8c6]">
-                DeclaraSinMiedo es un producto de {SITE.legalName} — Jonny Alejandro Timote Moya, CEO,
+              <p className="font-sans text-[15px] leading-relaxed text-[#8fa8c6]">
+                DeclaraSinMiedo es una aplicación independiente: no es un servicio de la DIAN ni tiene
+                relación con ella. Es un producto de {SITE.legalName} — Jonny Alejandro Timote Moya, CEO,
                 fundador y desarrollador. Las pantallas mostradas en esta página son representaciones
                 ilustrativas del flujo de la aplicación con cifras de ejemplo; no corresponden a
                 ningún contribuyente real. Precios en pesos colombianos.
               </p>
               <Link
                 to="/"
-                className="focus-ring mt-5 inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[#7fb0f5] hover:text-white"
+                className="focus-ring mt-5 inline-flex items-center gap-2 font-sans text-[15px] font-medium text-[#7fb0f5] hover:text-white"
               >
                 <FiArrowLeft size={14} />
                 Volver a TI.MO SOLUTIONS

@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { ToastProvider } from "@/components/common/Toast";
+import { precargarRuta } from "@/paginas";
 import { AppRoutes } from "@/routes";
 
 /**
@@ -25,10 +26,6 @@ export interface ResultadoRender {
 
 /** Marca que InitialLoader deja en el HTML cuando <Suspense> no resolvió. */
 const MARCA_FALLBACK = "data-initial-loader";
-
-function unPaso() {
-  return new Promise((resolve) => setTimeout(resolve, 0));
-}
 
 function renderizar(url: string, basename: string) {
   const contexto: { helmet?: HelmetServerState } = {};
@@ -62,18 +59,10 @@ export async function render(
   url: string,
   basename: string,
 ): Promise<ResultadoRender> {
-  // Las rutas en chunk aparte usan React.lazy, que solo entrega el componente
-  // de forma síncrona cuando su import() ya se resolvió. La primera pasada
-  // dispara esa carga y devuelve el fallback de <Suspense>; tras ceder el
-  // turno al bucle de eventos, la siguiente ya renderiza la página completa.
-  // Las rutas normales resuelven en la primera pasada y salen de inmediato.
-  let resultado = renderizar(url, basename);
-
-  for (let intento = 0; intento < 3; intento++) {
-    if (!resultado.html.includes(MARCA_FALLBACK)) break;
-    await unPaso();
-    resultado = renderizar(url, basename);
-  }
+  // Con el archivo de la página ya cargado, una sola pasada la renderiza
+  // completa, sin quedarse en el cargador de <Suspense>.
+  await precargarRuta(url);
+  const resultado = renderizar(url, basename);
 
   return {
     ...resultado,

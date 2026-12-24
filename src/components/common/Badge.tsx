@@ -8,18 +8,18 @@ interface BadgeProps {
 }
 
 const VARIANT_CLASSES: Record<NonNullable<BadgeProps["variant"]>, string> = {
-  primary: "bg-primary/10 text-primary",
-  accent: "bg-accent/15 text-accent",
-  success: "bg-success/15 text-success",
-  error: "bg-error/15 text-error",
-  muted: "bg-background-alt text-foreground-muted",
+  primary: "bg-primary-dark text-white",
+  accent: "bg-accent text-secondary",
+  success: "bg-whatsapp text-white",
+  error: "bg-error text-white",
+  muted: "bg-background text-foreground border border-border",
 };
 
 export function Badge({ children, variant = "primary", className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide",
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[13px] font-semibold",
         VARIANT_CLASSES[variant],
         className
       )}

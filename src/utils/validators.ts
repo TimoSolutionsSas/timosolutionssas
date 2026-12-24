@@ -5,6 +5,12 @@ const PHONE_REGEX = /^[0-9+()\s-]{7,15}$/;
 
 export type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>;
 
+/** Por WhatsApp basta con el nombre y la idea: el número ya llega con el chat. */
+export function validateWhatsAppForm(data: ContactFormData): ContactFormErrors {
+  const { firstName, message } = validateContactForm(data);
+  return { ...(firstName && { firstName }), ...(message && { message }) };
+}
+
 export function validateContactForm(data: ContactFormData): ContactFormErrors {
   const errors: ContactFormErrors = {};
 
@@ -36,6 +42,10 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
     errors.message = "Cuéntanos brevemente qué necesitas.";
   } else if (data.message.trim().length < 10) {
     errors.message = "Danos un poco más de detalle (mínimo 10 caracteres).";
+  }
+
+  if (!data.consent) {
+    errors.consent = "Necesitamos tu autorización para poder responderte.";
   }
 
   return errors;

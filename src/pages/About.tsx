@@ -1,200 +1,82 @@
-import { motion } from "framer-motion";
-import {
-  FiCompass,
-  FiEye,
-  FiHeart,
-  FiLock,
-  FiShield,
-  FiTarget,
-} from "react-icons/fi";
+import { Link } from "react-router-dom";
 import { SEO } from "@/components/common/SEO";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { Breadcrumbs } from "@/components/common/Breadcrumbs";
-import { fadeUp, staggerContainer } from "@/animations/variants";
-import { SITE } from "@/config/site";
+import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
+import { Cierre } from "@/components/shared/Cierre";
 
-const VALUES = [
+const PRINCIPIOS = [
   {
-    icon: FiShield,
-    title: "Honestidad en el diagnóstico",
-    description:
-      "Te decimos con claridad qué le pasa a tu equipo y qué opciones tienes, antes de cobrarte cualquier cosa.",
+    titulo: "Claridad antes que tecnicismos",
+    detalle: "Te explicamos qué vamos a hacer y por qué, en palabras que puedas repetirle a otra persona.",
   },
   {
-    icon: FiLock,
-    title: "Confidencialidad",
-    description:
-      "Tu equipo puede contener archivos e información sensible. La tratamos con el mismo cuidado que le daríamos a la nuestra.",
+    titulo: "El precio se sabe antes",
+    detalle: "Confirmamos el valor antes de empezar. Si algo cambia en el camino, lo hablamos primero.",
   },
   {
-    icon: FiHeart,
-    title: "Compromiso con el cliente",
-    description:
-      "Nos tomamos el tiempo de explicarte lo que hicimos y por qué, en un lenguaje que puedas entender.",
+    titulo: "Tu información es tuya",
+    detalle: "La tratamos con cuidado. En DeclaraSinMiedo lo llevamos al extremo: los datos ni siquiera salen de tu computador.",
   },
   {
-    icon: FiTarget,
-    title: "Precios claros",
-    description:
-      "Te confirmamos el valor antes de realizar cualquier trabajo, sin sorpresas en la entrega.",
+    titulo: "Respondemos por lo que hacemos",
+    detalle: "Cada trabajo queda con garantía. Si algo no quedó como esperabas, escríbenos y lo resolvemos.",
   },
 ];
 
-export function About() {
+export default function About() {
   return (
     <>
       <SEO
         title="Nosotros"
-        description="Conoce a TI.MO SOLUTIONS: mantenimiento, actualización y venta de tecnología con diagnósticos honestos y garantía en cada servicio."
+        description="TI.MO SOLUTIONS es una empresa colombiana de tecnología, en Chía. Creamos páginas web, aplicativos, agentes de IA y videos, y somos los creadores de DeclaraSinMiedo."
         path="/nosotros"
       />
-
-      <section className="bg-hero-gradient pb-16 pt-32 text-white">
-        <div className="container-page">
-          <Breadcrumbs items={[{ label: "Nosotros" }]} />
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="mt-6 max-w-2xl font-display text-4xl font-bold sm:text-5xl"
-          >
-            Un equipo técnico que cuida tus equipos como propios
-          </motion.h1>
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.1 }}
-            className="mt-4 max-w-xl text-lg text-white/75"
-          >
-            {SITE.description}
-          </motion.p>
-        </div>
-      </section>
+      <EncabezadoPagina
+        migas={[{ label: "Nosotros" }]}
+        titulo="Hacemos tecnología que se deja entender"
+        entradilla="Somos una empresa colombiana, de Chía. Creamos páginas web, aplicativos, agentes de IA y videos para negocios que quieren avanzar sin enredarse."
+      />
 
       <section className="section-y">
-        <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-2">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            className="flex flex-col gap-4"
-          >
-            <h2 className="font-display text-2xl font-bold">Nuestra historia</h2>
-            <p className="text-foreground-muted">
-              TI.MO SOLUTIONS nace de una idea simple: la tecnología debería
-              ser fácil de mantener, sin tecnicismos innecesarios ni precios
-              poco claros. Empezamos atendiendo casos de mantenimiento y
-              actualización en Chía, y hoy trabajamos también en toda la
-              Sabana de Bogotá, incluyendo atención de urgencias fuera de
-              nuestro horario habitual.
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <h2 className="titulo-2">Nuestra historia</h2>
+          <div className="entradilla flex max-w-[62ch] flex-col gap-5">
+            <p>
+              Empezamos reparando y mejorando computadores en Chía. Ahí aprendimos lo más importante: la
+              gente no quiere saber cómo funciona la máquina, quiere que alguien le explique con claridad
+              y le resuelva.
             </p>
-            <p className="text-foreground-muted">
-              Cada equipo que recibimos pasa por un diagnóstico honesto antes
-              de cualquier intervención, para que sepas exactamente qué
-              necesita y cuánto va a costar.
+            <p>
+              Con esa idea creamos DeclaraSinMiedo, una aplicación que ayuda a preparar la declaración de
+              renta y explica de dónde sale cada cifra. Construirla nos llevó a lo que hacemos hoy:
+              convertir trabajos enredados en herramientas sencillas.
             </p>
-          </motion.div>
-
-          <div className="flex flex-col gap-6">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              className="flex gap-4 rounded-2xl border border-border bg-background-alt p-6"
-            >
-              <FiCompass className="mt-1 shrink-0 text-primary" size={28} />
-              <div>
-                <h3 className="mb-1 font-display text-lg font-semibold">
-                  Misión
-                </h3>
-                <p className="text-foreground-muted">
-                  Brindar mantenimiento, actualización y venta de tecnología
-                  con diagnósticos honestos, precios claros y garantía real,
-                  para que las personas y pequeñas empresas de la Sabana de
-                  Bogotá puedan seguir trabajando sin contratiempos.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              className="flex gap-4 rounded-2xl border border-border bg-background-alt p-6"
-            >
-              <FiEye className="mt-1 shrink-0 text-primary" size={28} />
-              <div>
-                <h3 className="mb-1 font-display text-lg font-semibold">
-                  Visión
-                </h3>
-                <p className="text-foreground-muted">
-                  Ser el aliado técnico de referencia en Chía y la Sabana de
-                  Bogotá para el mantenimiento y la actualización de equipos,
-                  reconocidos por la confianza y la calidad de nuestro
-                  trabajo.
-                </p>
-              </div>
-            </motion.div>
+            <p>
+              Seguimos prestando soporte técnico en la Sabana de Bogotá, y nuestros servicios digitales se
+              hacen en línea. La empresa la fundó y la dirige Jonny Alejandro Timote Moya, que también
+              desarrolla DeclaraSinMiedo.
+            </p>
+            <Link to="/declarasinmiedo" className="enlace self-start text-lg">
+              Conocer DeclaraSinMiedo
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="section-y bg-background-alt">
         <div className="container-page">
-          <SectionHeading eyebrow="Nuestros valores" title="Lo que nos guía" />
-          <motion.div
-            variants={staggerContainer(0.08)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {VALUES.map((value) => (
-              <motion.div
-                key={value.title}
-                variants={fadeUp}
-                className="flex flex-col gap-4 rounded-2xl border border-border bg-background p-6"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <value.icon size={22} />
-                </span>
-                <h3 className="font-display text-lg font-semibold">
-                  {value.title}
-                </h3>
-                <p className="text-sm text-foreground-muted">
-                  {value.description}
-                </p>
-              </motion.div>
+          <h2 className="titulo-2 max-w-[18ch]">Lo que puedes esperar de nosotros</h2>
+          <dl className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {PRINCIPIOS.map((p) => (
+              <div key={p.titulo} className="border-t-2 border-primary/60 pt-5">
+                <dt className="titulo-3">{p.titulo}</dt>
+                <dd className="mt-2.5 max-w-[52ch] leading-relaxed text-foreground-muted">{p.detalle}</dd>
+              </div>
             ))}
-          </motion.div>
+          </dl>
         </div>
       </section>
 
-      <section className="section-y">
-        <div className="container-page">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.4 }}
-            className="rounded-3xl bg-hero-gradient p-8 text-white sm:p-12"
-          >
-            <h2 className="mb-4 font-display text-2xl font-bold sm:text-3xl">
-              Calidad y garantía en cada servicio
-            </h2>
-            <p className="max-w-2xl text-white/75">
-              Todo servicio que realizamos queda respaldado por una garantía,
-              y los componentes y licencias que vendemos cuentan con la
-              garantía del fabricante. Si algo no queda como esperabas,
-              escríbenos y lo resolvemos.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <Cierre />
     </>
   );
 }

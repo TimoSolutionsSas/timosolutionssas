@@ -38,6 +38,15 @@ export const SERVICE_CATEGORY_SLUGS: CatalogCategory[] = [
   "paginas-web",
 ];
 
+/**
+ * Categorías de la sección de soporte técnico (/catalogo). Las páginas web se
+ * venden en /servicios/paginas-web, aunque sus fichas sigan en el catálogo
+ * para conservar sus direcciones.
+ */
+export const SUPPORT_CATEGORIES: Category[] = ENABLED_CATEGORIES.filter(
+  (c) => c.slug !== "paginas-web"
+);
+
 export const PRODUCT_CATEGORY_SLUGS: CatalogCategory[] = [
   "laptops",
   "computadores-de-escritorio",

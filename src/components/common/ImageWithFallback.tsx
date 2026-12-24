@@ -22,7 +22,7 @@ export function ImageWithFallback({
     return (
       <div
         className={cn(
-          "flex items-center justify-center bg-hero-gradient text-white/70",
+          "flex items-center justify-center bg-background-alt text-primary",
           className
         )}
       >
@@ -36,6 +36,7 @@ export function ImageWithFallback({
       src={assetUrl(src)}
       alt={alt}
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />

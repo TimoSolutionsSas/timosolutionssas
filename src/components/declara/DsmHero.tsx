@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { FiArrowDown } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { buildWhatsAppUrl } from "@/config/site";
+import { assetUrl } from "@/utils/assetUrl";
 
 /**
  * Certificados amontonados: el escritorio real de alguien en temporada de
@@ -17,8 +18,6 @@ const PAPELES = [
 ];
 
 export function DsmHero() {
-  const sinMovimiento = useReducedMotion();
-
   return (
     <header className="relative overflow-hidden bg-[#071d42]">
       {/* Trama de formulario: rejilla de casillas, apenas perceptible */}
@@ -32,11 +31,15 @@ export function DsmHero() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24 lg:grid-cols-[1.15fr_1fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-24 sm:px-8 md:pb-28 md:pt-24 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <p className="mb-6 font-sans text-[13px] font-medium tracking-wide text-[#7fb0f5]">
-            Un producto de TI.MO SOLUTIONS
-          </p>
+          <img
+            src={assetUrl("/images/declarasinmiedo-logo.webp")}
+            alt="DeclaraSinMiedo, un producto de TI.MO SOLUTIONS"
+            width={440}
+            height={482}
+            className="mb-8 h-auto w-[132px] rounded-[18px] bg-white p-2.5"
+          />
 
           <h1 className="max-w-[17ch] font-serif text-[40px] font-semibold leading-[1.08] text-white sm:text-[54px] lg:text-[62px]">
             Declarar renta da miedo porque nadie te explica nada.
@@ -57,7 +60,7 @@ export function DsmHero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#recorrido"
-              className="focus-ring inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 font-sans text-[14px] font-semibold text-[#071d42] transition-colors hover:bg-[#dce8f8]"
+              className="focus-ring inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 font-sans text-[15.5px] font-semibold text-[#071d42] transition-colors hover:bg-[#dce8f8]"
             >
               Ver la aplicación por dentro
               <FiArrowDown size={15} />
@@ -68,7 +71,7 @@ export function DsmHero() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3 font-sans text-[14px] font-semibold text-white transition-colors hover:border-white/60"
+              className="focus-ring inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3 font-sans text-[15.5px] font-semibold text-white transition-colors hover:border-white/60"
             >
               <FaWhatsapp size={16} />
               Agendar demostración
@@ -81,17 +84,17 @@ export function DsmHero() {
           {PAPELES.map((p, i) => (
             <motion.div
               key={p.titulo}
-              initial={sinMovimiento ? false : { opacity: 0, y: 24, rotate: 0 }}
+              initial={{ opacity: 0, y: 24, rotate: 0 }}
               animate={{ opacity: 1, y: p.y, rotate: p.rot }}
               transition={{ delay: 0.15 + i * 0.11, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               style={{ left: p.x, top: 0 }}
               className="absolute w-[268px] rounded-sm bg-[#fbfcfe] p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.75)]"
             >
               <div className="mb-2.5 h-1 w-9 rounded bg-[#c3d0e0]" />
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-wide text-[#7c8b9c]">
+              <p className="font-sans text-[12.5px] font-semibold uppercase tracking-wide text-[#7c8b9c]">
                 {p.titulo}
               </p>
-              <p className="mt-1.5 font-sans text-[12.5px] text-[#55636f]">{p.linea}</p>
+              <p className="mt-1.5 font-sans text-[14.5px] text-[#55636f]">{p.linea}</p>
               <p
                 className={`mt-1 font-sans text-[19px] font-bold tabular-nums ${
                   p.alerta ? "text-[#b3261e]" : "text-[#14202e]"
@@ -100,7 +103,7 @@ export function DsmHero() {
                 {p.cifra}
               </p>
               {p.alerta && (
-                <p className="mt-1.5 font-sans text-[11px] leading-snug text-[#b3261e]">
+                <p className="mt-1.5 font-sans text-[12.5px] leading-snug text-[#b3261e]">
                   ¿Esto es mío? ¿Lo declaro?
                 </p>
               )}

@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { flushSync } from "react-dom";
+import { abrirDesdePunto, type PuntoDeOrigen } from "@/utils/transicionPunto";
 import { useLocalStorage } from "./useLocalStorage";
 
 export function useDarkMode() {
@@ -15,5 +17,13 @@ export function useDarkMode() {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
 
-  return { isDark, toggleDarkMode: () => setIsDark((prev) => !prev) };
+  /** El tema nuevo se abre desde el botón, con el mismo gesto del sitio. */
+  function toggleDarkMode(origen: PuntoDeOrigen) {
+    abrirDesdePunto(origen, () => {
+      flushSync(() => setIsDark((prev) => !prev));
+      document.documentElement.classList.toggle("dark", !isDark);
+    });
+  }
+
+  return { isDark, toggleDarkMode };
 }

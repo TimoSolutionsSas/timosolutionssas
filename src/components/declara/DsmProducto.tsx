@@ -22,7 +22,7 @@ export function DsmProducto() {
         <h2 className="max-w-[22ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
           Un motor de extracción, cruce y cálculo
         </h2>
-        <p className="mt-4 max-w-[64ch] font-sans text-[15.5px] leading-relaxed text-[#3f5063]">
+        <p className="mt-4 max-w-[64ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
           No es una calculadora ni una plantilla de Excel. Está construido sobre el Estatuto
           Tributario colombiano y verificado contra declaraciones reales ya presentadas ante la DIAN.
         </p>
@@ -44,14 +44,14 @@ export function DsmProducto() {
                 <h3 className="font-serif text-[24px] font-semibold leading-snug text-[#071d42]">
                   {p.titulo}
                 </h3>
-                <p className="mt-3 max-w-[62ch] font-sans text-[15px] leading-relaxed text-[#3f5063]">
+                <p className="mt-3 max-w-[62ch] font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
                   {p.resumen}
                 </p>
                 <ul className="mt-5 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
                   {p.detalle.map((d) => (
                     <li
                       key={d}
-                      className="flex gap-2.5 font-sans text-[13.5px] leading-relaxed text-[#55636f]"
+                      className="flex gap-2.5 font-sans text-[15.5px] leading-relaxed text-[#55636f]"
                     >
                       <span
                         aria-hidden
@@ -76,7 +76,7 @@ export function DsmProducto() {
           </p>
           <ul className="mt-6 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
             {silencio.detalle.map((d) => (
-              <li key={d} className="flex gap-2.5 font-sans text-[13.5px] leading-relaxed text-[#55636f]">
+              <li key={d} className="flex gap-2.5 font-sans text-[15.5px] leading-relaxed text-[#55636f]">
                 <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#9fb4cc]" />
                 {d}
               </li>
@@ -92,7 +92,7 @@ export function DsmProducto() {
             <em className="italic">sin conocer el resultado de antemano</em> — y coincidió casilla por
             casilla con la que el contribuyente ya había presentado ante la DIAN.
           </p>
-          <p className="mt-4 font-sans text-[13.5px] text-[#55636f]">
+          <p className="mt-4 font-sans text-[15.5px] text-[#55636f]">
             Las únicas diferencias fueron el redondeo a miles que aplica la propia DIAN.
           </p>
         </div>
@@ -102,7 +102,7 @@ export function DsmProducto() {
           <h3 className="max-w-[26ch] font-serif text-[26px] font-semibold leading-snug text-[#071d42] sm:text-[30px]">
             Los seis errores que aparecen meses después, con el requerimiento encima
           </h3>
-          <p className="mt-4 max-w-[62ch] font-sans text-[15px] leading-relaxed text-[#3f5063]">
+          <p className="mt-4 max-w-[62ch] font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
             Todos son invisibles en una revisión a ojo: el número está ahí, se ve razonable, y nada
             avisa que está mal. El cruce los encuentra antes de presentar.
           </p>
@@ -120,10 +120,10 @@ export function DsmProducto() {
                     title={tono.etiqueta}
                     className={`mt-2 h-2 w-2 shrink-0 rounded-full ${tono.punto}`}
                   />
-                  <p className="font-sans text-[14.5px] font-medium leading-relaxed text-[#14202e]">
+                  <p className="font-sans text-[16.5px] font-medium leading-relaxed text-[#14202e]">
                     {d.detecta}
                   </p>
-                  <p className="font-sans text-[13.5px] leading-relaxed text-[#55636f]">{d.importa}</p>
+                  <p className="font-sans text-[15.5px] leading-relaxed text-[#55636f]">{d.importa}</p>
                 </div>
               );
             })}

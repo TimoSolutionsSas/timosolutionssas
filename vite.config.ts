@@ -33,8 +33,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
           name: "TI.MO SOLUTIONS",
           short_name: "TI.MO",
           description:
-            "Mantenimiento, actualización y venta de tecnología para computadores portátiles y de escritorio.",
-          theme_color: "#0B1E3D",
+            "Páginas web, aplicativos a la medida, agentes de IA y videos hechos con IA.",
+          theme_color: "#071A3A",
           background_color: "#FFFFFF",
           display: "standalone",
           //start_url: mode === "production" ? `/${REPO_NAME}/` : "/",

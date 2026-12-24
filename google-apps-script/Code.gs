@@ -16,7 +16,7 @@ var CONTACT_HEADERS = [
   "Correo",
   "Celular",
   "Ciudad",
-  "Tipo de equipo",
+  "Servicio",
   "Mensaje",
   "IP",
 ];
@@ -42,22 +42,32 @@ function doPost(e) {
 function appendContactRow(payload) {
   var sheet = getOrCreateSheet(CONTACT_SHEET_NAME, CONTACT_HEADERS);
   sheet.appendRow([
-    payload.date || "",
-    payload.time || "",
-    payload.firstName || "",
-    payload.lastName || "",
-    payload.email || "",
-    payload.phone || "",
-    payload.city || "",
-    payload.equipmentType || "",
-    payload.message || "",
-    payload.ip || "",
+    texto(payload.date),
+    texto(payload.time),
+    texto(payload.firstName),
+    texto(payload.lastName),
+    texto(payload.email),
+    texto(payload.phone),
+    texto(payload.city),
+    texto(payload.equipmentType),
+    texto(payload.message),
+    texto(payload.ip),
   ]);
+}
+
+/**
+ * Deja cada dato como texto simple. Sin esto, alguien podría escribir en el
+ * formulario algo que empiece por "=" y la hoja lo ejecutaría como fórmula.
+ * También limita el largo, para que un envío abusivo no llene la hoja.
+ */
+function texto(valor) {
+  var limpio = String(valor || "").slice(0, 3000);
+  return /^[=+\-@\t\r]/.test(limpio) ? "'" + limpio : limpio;
 }
 
 function appendNewsletterRow(payload) {
   var sheet = getOrCreateSheet(NEWSLETTER_SHEET_NAME, NEWSLETTER_HEADERS);
-  sheet.appendRow([payload.date || "", payload.time || "", payload.email || ""]);
+  sheet.appendRow([texto(payload.date), texto(payload.time), texto(payload.email)]);
 }
 
 function getOrCreateSheet(name, headers) {

@@ -12,7 +12,7 @@ export function DsmPrecios() {
         <h2 className="max-w-[26ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
           Compruébalo con tus propios documentos antes de pagar nada
         </h2>
-        <p className="mt-4 max-w-[64ch] font-sans text-[15.5px] leading-relaxed text-[#3f5063]">
+        <p className="mt-4 max-w-[64ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
           Cualquiera puede descargar DeclaraSinMiedo y usarlo sin pagar, sin registro y sin límite de
           tiempo. Lo único reservado es el resultado que viniste a buscar — porque una prueba que no
           deja ver nada no convence a nadie, y una que lo entrega todo no deja razón para pagar.
@@ -20,12 +20,12 @@ export function DsmPrecios() {
 
         <div className="mt-10 grid gap-px overflow-hidden rounded-lg bg-[#d8e0e9] md:grid-cols-2">
           <div className="bg-white p-6 sm:p-8">
-            <h3 className="font-sans text-[14px] font-semibold text-[#0e7a56]">
+            <h3 className="font-sans text-[15.5px] font-semibold text-[#0e7a56]">
               Gratis, con tus documentos reales
             </h3>
             <ul className="mt-5 flex flex-col gap-3">
               {VERSION_GRATUITA.incluido.map((t) => (
-                <li key={t} className="flex gap-3 font-sans text-[13.5px] leading-relaxed text-[#3f5063]">
+                <li key={t} className="flex gap-3 font-sans text-[15.5px] leading-relaxed text-[#3f5063]">
                   <FiCheck className="mt-0.5 shrink-0 text-[#0e7a56]" size={15} strokeWidth={2.5} />
                   {t}
                 </li>
@@ -33,16 +33,16 @@ export function DsmPrecios() {
             </ul>
           </div>
           <div className="bg-[#f9fbfd] p-6 sm:p-8">
-            <h3 className="font-sans text-[14px] font-semibold text-[#0a2a5e]">Requiere licencia</h3>
+            <h3 className="font-sans text-[15.5px] font-semibold text-[#0a2a5e]">Requiere licencia</h3>
             <ul className="mt-5 flex flex-col gap-3">
               {VERSION_GRATUITA.conLicencia.map((t) => (
-                <li key={t} className="flex gap-3 font-sans text-[13.5px] leading-relaxed text-[#3f5063]">
+                <li key={t} className="flex gap-3 font-sans text-[15.5px] leading-relaxed text-[#3f5063]">
                   <FiLock className="mt-0.5 shrink-0 text-[#7c8b9c]" size={14} />
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-[#e3e9f1] pt-4 font-sans text-[12.5px] leading-relaxed text-[#7c8b9c]">
+            <p className="mt-6 border-t border-[#e3e9f1] pt-4 font-sans text-[14.5px] leading-relaxed text-[#7c8b9c]">
               El trabajo que ya hiciste no se pierde: al activar la licencia, el resultado aparece de
               inmediato sobre lo que ya construiste.
             </p>
@@ -65,7 +65,7 @@ export function DsmPrecios() {
             >
               <h4
                 className={cn(
-                  "font-sans text-[14px] font-semibold",
+                  "font-sans text-[15.5px] font-semibold",
                   v.destacada ? "text-[#7fb0f5]" : "text-[#1668d6]"
                 )}
               >
@@ -81,7 +81,7 @@ export function DsmPrecios() {
               </p>
               <p
                 className={cn(
-                  "mt-2 font-sans text-[13px]",
+                  "mt-2 font-sans text-[15px]",
                   v.destacada ? "text-[#b8cbe6]" : "text-[#55636f]"
                 )}
               >
@@ -90,7 +90,7 @@ export function DsmPrecios() {
 
               <p
                 className={cn(
-                  "mt-5 font-sans text-[14px] leading-relaxed",
+                  "mt-5 font-sans text-[15.5px] leading-relaxed",
                   v.destacada ? "text-[#d7e3f2]" : "text-[#3f5063]"
                 )}
               >
@@ -98,7 +98,7 @@ export function DsmPrecios() {
               </p>
               <p
                 className={cn(
-                  "mt-2 font-sans text-[13px] leading-relaxed",
+                  "mt-2 font-sans text-[15px] leading-relaxed",
                   v.destacada ? "text-[#b8cbe6]" : "text-[#55636f]"
                 )}
               >
@@ -110,7 +110,7 @@ export function DsmPrecios() {
                   <li
                     key={e}
                     className={cn(
-                      "flex gap-2.5 font-sans text-[13px] leading-relaxed",
+                      "flex gap-2.5 font-sans text-[15px] leading-relaxed",
                       v.destacada ? "text-[#d7e3f2]" : "text-[#55636f]"
                     )}
                   >
@@ -131,7 +131,7 @@ export function DsmPrecios() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "focus-ring mt-7 inline-flex items-center justify-center gap-2.5 rounded-md px-5 py-3 font-sans text-[14px] font-semibold transition-colors",
+                  "focus-ring mt-7 inline-flex items-center justify-center gap-2.5 rounded-md px-5 py-3 font-sans text-[15.5px] font-semibold transition-colors",
                   v.destacada
                     ? "bg-white text-[#0a2a5e] hover:bg-[#dce8f8]"
                     : "bg-[#0a2a5e] text-white hover:bg-[#071d42]"
@@ -146,13 +146,13 @@ export function DsmPrecios() {
 
         {/* Comparación de precio, en prosa */}
         <div className="mt-12 grid gap-8 md:grid-cols-2">
-          <p className="max-w-[52ch] border-l-2 border-[#1668d6] pl-5 font-sans text-[14.5px] leading-relaxed text-[#3f5063]">
+          <p className="max-w-[52ch] border-l-2 border-[#1668d6] pl-5 font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
             Encargarle la declaración a un tercero cuesta entre $150.000 y $400.000{" "}
             <strong className="font-semibold text-[#071d42]">cada año</strong>. La licencia Personal
             cuesta $100.000 <strong className="font-semibold text-[#071d42]">una vez</strong> y cubre
             tres años — y además te deja entendiendo tu propia declaración.
           </p>
-          <p className="max-w-[52ch] border-l-2 border-[#0e7a56] pl-5 font-sans text-[14.5px] leading-relaxed text-[#3f5063]">
+          <p className="max-w-[52ch] border-l-2 border-[#0e7a56] pl-5 font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
             Para un contador, el retorno de la versión Profesional no está en el ahorro por
             declaración sino en la{" "}
             <strong className="font-semibold text-[#071d42]">capacidad</strong>: atender más clientes
@@ -168,9 +168,9 @@ export function DsmPrecios() {
         <ol className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
           {ACTIVACION.map((a, i) => (
             <li key={a.paso} className="border-t-2 border-[#0a2a5e] pt-4">
-              <p className="font-sans text-[12px] tabular-nums text-[#7c8b9c]">Paso {i + 1}</p>
-              <p className="mt-1 font-sans text-[14px] font-semibold text-[#14202e]">{a.paso}</p>
-              <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-[#55636f]">{a.que}</p>
+              <p className="font-sans text-[14px] tabular-nums text-[#7c8b9c]">Paso {i + 1}</p>
+              <p className="mt-1 font-sans text-[15.5px] font-semibold text-[#14202e]">{a.paso}</p>
+              <p className="mt-1.5 font-sans text-[15px] leading-relaxed text-[#55636f]">{a.que}</p>
             </li>
           ))}
         </ol>

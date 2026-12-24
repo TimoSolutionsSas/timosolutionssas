@@ -1,164 +1,126 @@
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink as RouterNavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { FiBox, FiMenu, FiMoon, FiSun } from "react-icons/fi";
-import { NAV_LINKS, SITE } from "@/config/site";
-import { SERVICE_CATEGORY_SLUGS, ENABLED_CATEGORIES } from "@/config/catalog";
+import { FiChevronDown, FiMenu, FiMoon, FiSun } from "react-icons/fi";
+import { NAV_LINKS } from "@/config/site";
+import { SERVICIOS } from "@/data/servicios";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { useOnClickOutside } from "@/hooks/useOnClickOutside";
-import { assetUrl } from "@/utils/assetUrl";
 import { cn } from "@/utils/cn";
-import { Button } from "@/components/common/Button";
+import { puntoDelEvento } from "@/utils/transicionPunto";
+import { clasesBoton } from "@/components/common/clasesBoton";
+import { Logo } from "@/components/common/Logo";
 import { MobileMenu } from "./MobileMenu";
 
-// Rutas cuya primera sección es el fondo oscuro "hero-gradient": solo ahí el
-// navbar puede quedar transparente con texto claro. El resto de páginas
-// (ficha de producto, 404) empiezan con el fondo normal de la página, así
-// que necesitan el navbar sólido con texto según el tema desde el inicio.
-const HERO_PAGES = ["/", "/catalogo", "/nosotros", "/contacto"];
+const CLASE_ENLACE =
+  "focus-ring flex min-h-11 items-center px-3 text-[16px] font-medium transition-colors";
 
 export function Navbar() {
-  const scrolled = useScrollPosition(20);
+  const scrolled = useScrollPosition(60);
   const { isDark, toggleDarkMode } = useDarkMode();
-  const [isMegaOpen, setIsMegaOpen] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const megaRef = useRef<HTMLLIElement>(null!);
-  const location = useLocation();
+  const [serviciosAbierto, setServiciosAbierto] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const itemServicios = useRef<HTMLLIElement>(null!);
+  const botonServicios = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
+  // Las fichas de páginas web viven en /catalogo por sus enlaces antiguos,
+  // pero pertenecen a Servicios.
+  const enFichaWeb = pathname.startsWith("/catalogo/pagina-web-");
+  const enServicios = enFichaWeb || pathname.startsWith("/servicios");
 
-  useOnClickOutside(megaRef, () => setIsMegaOpen(false));
+  useOnClickOutside(itemServicios, () => setServiciosAbierto(false));
 
-  const isOverHero = HERO_PAGES.includes(location.pathname) && !scrolled;
-
-  const serviceCategories = ENABLED_CATEGORIES.filter((c) =>
-    SERVICE_CATEGORY_SLUGS.includes(c.slug)
-  );
-  const productCategories = ENABLED_CATEGORIES.filter(
-    (c) => !SERVICE_CATEGORY_SLUGS.includes(c.slug)
-  );
+  useEffect(() => {
+    setServiciosAbierto(false);
+    setMenuAbierto(false);
+  }, [pathname]);
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          isOverHero
-            ? "bg-transparent"
-            : "bg-background/90 shadow-card backdrop-blur-md"
+          "sticky top-0 z-50 border-b bg-background transition-[border-color,box-shadow] duration-300",
+          scrolled ? "border-border shadow-card" : "border-transparent"
         )}
       >
-        <div className="container-page flex h-20 items-center justify-between">
-          <Link to="/" className="focus-ring flex items-center gap-3">
-            <img
-              src={assetUrl("/images/logo.png")}
-              alt={SITE.name}
-              className="h-11 w-11 rounded-xl bg-white object-contain p-1"
-            />
-            <span
-              className={cn(
-                "hidden font-display text-lg font-bold sm:block",
-                isOverHero ? "text-white" : "text-foreground"
-              )}
-            >
-              TI.MO{" "}
-              <span className={isOverHero ? "text-accent" : "text-primary"}>
-                SOLUTIONS
-              </span>
-            </span>
+        <div className="container-page flex h-[72px] items-center justify-between gap-4">
+          <Link to="/" className="focus-ring shrink-0" aria-label="TI.MO SOLUTIONS, inicio">
+            <Logo className="h-9 w-auto sm:h-10" />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            <ul className="flex items-center gap-1">
-              {NAV_LINKS.map((link) =>
-                link.path === "/catalogo" ? (
-                  <li key={link.path} ref={megaRef} className="relative">
+          <nav aria-label="Principal" className="hidden lg:block">
+            <ul className="flex items-center">
+              {NAV_LINKS.filter((link) => link.path !== "/contacto").map((link) =>
+                link.path === "/servicios" ? (
+                  <li
+                    key={link.path}
+                    ref={itemServicios}
+                    className="relative"
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape" && serviciosAbierto) {
+                        setServiciosAbierto(false);
+                        botonServicios.current?.focus();
+                      }
+                    }}
+                  >
                     <button
-                      onClick={() => setIsMegaOpen((prev) => !prev)}
+                      ref={botonServicios}
+                      type="button"
+                      onClick={() => setServiciosAbierto((previo) => !previo)}
+                      aria-expanded={serviciosAbierto}
+                      aria-controls="menu-servicios"
                       className={cn(
-                        "focus-ring rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-background-alt",
-                        isOverHero
-                          ? "text-white hover:text-accent hover:bg-white/10"
-                          : "text-foreground hover:text-primary"
+                        CLASE_ENLACE,
+                        "gap-1.5",
+                        enServicios ? "text-primary" : "hover:text-primary"
                       )}
-                      aria-expanded={isMegaOpen}
                     >
                       {link.label}
+                      <FiChevronDown
+                        size={17}
+                        aria-hidden
+                        className={cn("transition-transform duration-300", serviciosAbierto && "rotate-180")}
+                      />
                     </button>
-                    <AnimatePresence>
-                      {isMegaOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.18 }}
-                          className="absolute left-1/2 top-full mt-2 w-[560px] -translate-x-1/2 rounded-2xl border border-border bg-background p-6 shadow-card-hover"
+                    {serviciosAbierto && (
+                      <div
+                        id="menu-servicios"
+                        style={{ "--punto-x": "60px", "--punto-y": "0px" } as React.CSSProperties}
+                        className="se-abre absolute left-0 top-full w-[430px] rounded-[14px] border border-border bg-background p-2 [animation-duration:0.35s]"
+                      >
+                        <ul>
+                          {SERVICIOS.map(({ slug, nombre, corto, icono: Icono }) => (
+                            <li key={slug}>
+                              <Link
+                                to={`/servicios/${slug}`}
+                                onClick={() => setServiciosAbierto(false)}
+                                className="focus-ring group flex items-center gap-4 !rounded-[10px] p-3 transition-colors hover:bg-background-alt"
+                              >
+                                <Icono size={22} aria-hidden className="shrink-0 text-primary" />
+                                <span>
+                                  <span className="block font-semibold">{nombre}</span>
+                                  <span className="block text-[15px] text-foreground-muted">{corto}</span>
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <Link
+                          to="/servicios"
+                          onClick={() => setServiciosAbierto(false)}
+                          className="focus-ring mt-1 block !rounded-[10px] border-t border-border p-3 font-semibold text-primary hover:underline"
                         >
-                          <div className="grid grid-cols-2 gap-8">
-                            <div>
-                              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-primary">
-                                Servicios
-                              </p>
-                              <ul className="flex flex-col gap-2">
-                                {serviceCategories.map((cat) => (
-                                  <li key={cat.id}>
-                                    <Link
-                                      to={`/catalogo?categoria=${cat.slug}`}
-                                      onClick={() => setIsMegaOpen(false)}
-                                      className="focus-ring block rounded-lg px-2 py-1.5 text-sm text-foreground hover:bg-background-alt hover:text-primary"
-                                    >
-                                      {cat.name}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                            <div>
-                              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-accent">
-                                Productos
-                              </p>
-                              <ul className="flex flex-col gap-2">
-                                {productCategories.map((cat) => (
-                                  <li key={cat.id}>
-                                    <Link
-                                      to={`/catalogo?categoria=${cat.slug}`}
-                                      onClick={() => setIsMegaOpen(false)}
-                                      className="focus-ring block rounded-lg px-2 py-1.5 text-sm text-foreground hover:bg-background-alt hover:text-primary"
-                                    >
-                                      {cat.name}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-                          <Link
-                            to="/catalogo"
-                            onClick={() => setIsMegaOpen(false)}
-                            className="focus-ring mt-5 block rounded-xl bg-background-alt px-4 py-3 text-center text-sm font-semibold text-primary hover:bg-primary/10"
-                          >
-                            Ver catálogo completo
-                          </Link>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          Comparar los servicios
+                        </Link>
+                      </div>
+                    )}
                   </li>
                 ) : (
                   <li key={link.path}>
                     <RouterNavLink
                       to={link.path}
                       className={({ isActive }) =>
-                        cn(
-                          "focus-ring block rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                          isOverHero
-                            ? cn(
-                                "hover:bg-white/10",
-                                isActive ? "text-accent" : "text-white hover:text-accent"
-                              )
-                            : cn(
-                                "hover:bg-background-alt",
-                                isActive ? "text-primary" : "text-foreground hover:text-primary"
-                              )
-                        )
+                        cn(CLASE_ENLACE, isActive && !enFichaWeb ? "text-primary" : "hover:text-primary")
                       }
                     >
                       {link.label}
@@ -166,66 +128,34 @@ export function Navbar() {
                   </li>
                 )
               )}
-              <li>
-                <a
-                  href={assetUrl("/laptop-3d")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "focus-ring flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                    isOverHero
-                      ? "bg-accent/15 text-accent hover:bg-accent/25"
-                      : "bg-accent/10 text-accent hover:bg-accent/20"
-                  )}
-                >
-                  <FiBox size={15} />
-                  3D
-                  <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-secondary">
-                    Nuevo
-                  </span>
-                </a>
-              </li>
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
-              onClick={toggleDarkMode}
+              type="button"
+              onClick={(e) => toggleDarkMode(puntoDelEvento(e, e.currentTarget))}
               aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
-              className={cn(
-                "focus-ring flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-                isOverHero
-                  ? "text-white/80 hover:bg-white/10 hover:text-accent"
-                  : "text-foreground-muted hover:bg-background-alt hover:text-primary"
-              )}
+              className="focus-ring flex h-11 w-11 items-center justify-center !rounded-full text-foreground-muted transition-colors hover:text-primary"
             >
-              {isDark ? <FiSun size={18} /> : <FiMoon size={18} />}
+              {isDark ? <FiSun size={19} /> : <FiMoon size={19} />}
             </button>
-            <Link to="/contacto" className="hidden sm:block">
-              <Button size="sm">Cotizar ahora</Button>
+            <Link to="/contacto" className={clasesBoton("primary", "sm", "max-sm:hidden")}>
+              Cotizar proyecto
             </Link>
             <button
-              onClick={() => setIsMobileOpen(true)}
+              type="button"
+              onClick={() => setMenuAbierto(true)}
               aria-label="Abrir menú"
-              className={cn(
-                "focus-ring flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden",
-                isOverHero
-                  ? "text-white hover:bg-white/10"
-                  : "text-foreground hover:bg-background-alt"
-              )}
+              className="focus-ring flex h-11 w-11 items-center justify-center !rounded-full hover:text-primary lg:hidden"
             >
-              <FiMenu size={22} />
+              <FiMenu size={24} />
             </button>
           </div>
         </div>
       </header>
 
-      <MobileMenu
-        isOpen={isMobileOpen}
-        onClose={() => setIsMobileOpen(false)}
-        serviceCategories={serviceCategories}
-        productCategories={productCategories}
-      />
+      <MobileMenu isOpen={menuAbierto} onClose={() => setMenuAbierto(false)} />
     </>
   );
 }

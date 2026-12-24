@@ -17,6 +17,10 @@ export default {
         },
         secondary: "rgb(var(--color-secondary) / <alpha-value>)",
         accent: "rgb(var(--color-accent) / <alpha-value>)",
+        action: "rgb(var(--color-action) / <alpha-value>)",
+        // Verde de WhatsApp oscurecido: el oficial (#25D366) con texto blanco
+        // no llega ni a 2:1 de contraste.
+        whatsapp: { DEFAULT: "#117A43", dark: "#0C5F33" },
         background: {
           DEFAULT: "rgb(var(--color-background) / <alpha-value>)",
           alt: "rgb(var(--color-background-alt) / <alpha-value>)",
@@ -31,33 +35,21 @@ export default {
         warning: "rgb(var(--color-warning) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        sans: ["Inter", "sans-serif"],
-        // Serifa institucional, solo para la página de DeclaraSinMiedo: es la
-        // voz del argumento (documento tributario), frente a Inter que es la
-        // voz del producto.
+        // Una sola familia con dos anchos: los títulos usan Archivo
+        // ensanchada (font-stretch en globals.css), que recuerda la letra
+        // ancha del logo; el texto usa el ancho normal.
+        display: ["Archivo", "Arial", "sans-serif"],
+        sans: ["Archivo", "Arial", "sans-serif"],
+        // Serifa institucional, solo para DeclaraSinMiedo: es la voz del
+        // argumento (documento tributario).
         serif: ["Spectral", "Georgia", "serif"],
       },
       boxShadow: {
-        card: "0 4px 24px -4px rgba(11, 30, 61, 0.12)",
-        "card-hover": "0 12px 32px -8px rgba(11, 30, 61, 0.22)",
-        glow: "0 0 0 1px rgb(var(--color-accent)), 0 0 24px -4px rgb(var(--color-accent))",
-      },
-      backgroundImage: {
-        circuit:
-          "radial-gradient(circle at 1px 1px, rgb(var(--color-border)) 1px, transparent 0)",
-        "hero-gradient":
-          "linear-gradient(135deg, rgb(var(--color-secondary)) 0%, rgb(var(--color-primary-dark)) 55%, rgb(var(--color-primary)) 100%)",
+        card: "0 1px 2px rgb(11 47 107 / 0.06)",
+        "card-hover": "0 18px 40px -20px rgb(11 47 107 / 0.35)",
       },
       animation: {
         "spin-slow": "spin 12s linear infinite",
-        float: "float 6s ease-in-out infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
       },
     },
   },

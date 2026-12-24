@@ -3,9 +3,10 @@ import type { NavLink } from "@/interfaces/navigation";
 export const SITE = {
   name: "TI.MO SOLUTIONS",
   legalName: "TI.MO SOLUTIONS S.A.S.",
-  tagline: "Mantenimiento y tecnología para tu computador",
+  tagline: "Páginas web, aplicativos, agentes de IA y videos",
+  lema: "Toda historia empieza con un punto.",
   description:
-    "Mantenimiento, actualización y venta de software y hardware para computadores portátiles y de escritorio, en Chía y la Sabana de Bogotá.",
+    "Creamos páginas web, aplicativos a la medida, agentes de IA y videos hechos con IA. Somos los creadores de DeclaraSinMiedo, la aplicación para preparar la declaración de renta.",
   //url: "https://timosolutionssas.github.io/timosolutionssas",
   url: "https://www.timosolutionssas.com",
   email: "timosolutionssas@hotmail.com",
@@ -29,15 +30,17 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Inicio", path: "/" },
-  { label: "Catálogo", path: "/catalogo" },
+  { label: "Servicios", path: "/servicios" },
   { label: "DeclaraSinMiedo", path: "/declarasinmiedo" },
+  { label: "Soporte técnico", path: "/catalogo" },
   { label: "Nosotros", path: "/nosotros" },
   { label: "Contacto", path: "/contacto" },
 ];
 
 export const WHATSAPP_MESSAGES = {
-  general: "Hola, quiero información sobre los servicios de TI.MO SOLUTIONS.",
+  general: "Hola, vi la página de TI.MO SOLUTIONS y quiero cotizar un proyecto.",
+  demoDeclara:
+    "Hola, vi la página de DeclaraSinMiedo y quiero agendar una demostración de la aplicación.",
   catalogo: "Hola, quiero conocer el catálogo de productos y servicios.",
   servicio: (nombre: string, sku: string) =>
     `Hola, quiero cotizar este servicio: ${nombre} (código ${sku}).`,

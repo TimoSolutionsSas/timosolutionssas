@@ -9,6 +9,7 @@ export function SEO({
   image,
   noindex = false,
   type = "website",
+  jsonLd,
 }: SEOProps) {
   const fullTitle = `${title} | ${SITE.name}`;
 
@@ -20,7 +21,7 @@ export function SEO({
     path === "" || path === "/"
       ? `${SITE.url}/`
       : `${SITE.url}${path.endsWith("/") ? path : `${path}/`}`;
-  const ogImage = image ?? `${SITE.url}/images/logo.png`;
+  const ogImage = image ? `${SITE.url}${image}` : `${SITE.url}/images/compartir.png`;
 
   return (
     <Helmet>
@@ -38,6 +39,12 @@ export function SEO({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
+
+      {jsonLd && (
+        <script type="application/ld+json">
+          {JSON.stringify({ "@context": "https://schema.org", ...jsonLd })}
+        </script>
+      )}
     </Helmet>
   );
 }
