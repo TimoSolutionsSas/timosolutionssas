@@ -10,6 +10,7 @@ import { cn } from "@/utils/cn";
 import { puntoDelEvento } from "@/utils/transicionPunto";
 import { clasesBoton } from "@/components/common/clasesBoton";
 import { Logo } from "@/components/common/Logo";
+import { AvanceLectura } from "./AvanceLectura";
 import { MobileMenu } from "./MobileMenu";
 
 const CLASE_ENLACE =
@@ -153,6 +154,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        <AvanceLectura />
       </header>
 
       <MobileMenu isOpen={menuAbierto} onClose={() => setMenuAbierto(false)} />

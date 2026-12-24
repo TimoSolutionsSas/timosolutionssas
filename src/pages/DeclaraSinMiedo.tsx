@@ -1,3 +1,5 @@
+import { InvitacionMovimiento } from "@/components/common/InvitacionMovimiento";
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiMail } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
@@ -119,9 +121,9 @@ export default function DeclaraSinMiedo() {
         {/* Cierre */}
         <section className="bg-[#071d42] py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <h2 className="max-w-[20ch] font-serif text-3xl font-semibold leading-tight text-white sm:text-[40px]">
+            <TituloSeccion className="tracking-normal max-w-[20ch] font-serif text-3xl font-semibold leading-tight text-white sm:text-[40px]">
               La mecánica interna se muestra en demostración
-            </h2>
+            </TituloSeccion>
             <p className="mt-5 max-w-[58ch] font-sans text-[17px] leading-relaxed text-[#b8cbe6]">
               Los criterios de clasificación y el detalle de la interfaz son el activo diferencial del
               producto, y se enseñan en una demostración controlada. Escríbenos y la agendamos.
@@ -167,6 +169,7 @@ export default function DeclaraSinMiedo() {
           </div>
         </section>
       </main>
+      <InvitacionMovimiento flotante />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 import type { FAQ } from "@/types/content";
+import { useEntrada } from "@/utils/entrada";
 import { cn } from "@/utils/cn";
 
 /**
@@ -10,9 +11,10 @@ import { cn } from "@/utils/cn";
 export function FAQAccordion({ faqs }: { faqs: FAQ[] }) {
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
   const base = useId();
+  const lista = useEntrada<HTMLDivElement>("sube", true);
 
   return (
-    <div className="divide-y divide-border border-y border-border">
+    <div ref={lista} className="divide-y divide-border border-y border-border">
       {faqs.map((faq) => {
         const isOpen = openId === faq.id;
         const idRespuesta = `${base}-${faq.id}`;

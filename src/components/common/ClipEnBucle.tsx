@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { assetUrl } from "@/utils/assetUrl";
 import { useMovimientoEnPausa } from "@/utils/movimiento";
+import { videoSegunPantalla } from "@/utils/videoSegunPantalla";
 import { cn } from "@/utils/cn";
 
 interface ClipEnBucleProps {
@@ -8,6 +9,10 @@ interface ClipEnBucleProps {
   poster: string;
   /** Qué se ve. Vacío si el texto de al lado ya lo dice. */
   descripcion?: string;
+  /** Hay una versión de 720 px junto al archivo. */
+  conLiviano?: boolean;
+  /** Permite tener varios en pantalla y que solo anden los que se miran. */
+  activo?: boolean;
   className?: string;
 }
 
@@ -16,14 +21,22 @@ interface ClipEnBucleProps {
  * en pantalla, y se queda en su imagen fija si el visitante pausó el
  * movimiento o su sistema pide menos animaciones.
  */
-export function ClipEnBucle({ src, poster, descripcion = "", className }: ClipEnBucleProps) {
+export function ClipEnBucle({
+  src,
+  poster,
+  descripcion = "",
+  conLiviano = false,
+  activo = true,
+  className,
+}: ClipEnBucleProps) {
   const ref = useRef<HTMLVideoElement>(null);
+  const cargado = useRef("");
   const enPausa = useMovimientoEnPausa();
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (enPausa) {
+    if (enPausa || !activo) {
       video.pause();
       return;
     }
@@ -31,6 +44,10 @@ export function ClipEnBucle({ src, poster, descripcion = "", className }: ClipEn
     const observador = new IntersectionObserver(
       ([entrada]) => {
         if (entrada.isIntersecting) {
+          if (cargado.current !== src) {
+            cargado.current = src;
+            video.src = assetUrl(conLiviano ? videoSegunPantalla(src, video.clientWidth) : src);
+          }
           // El navegador puede negarse (ahorro de batería): queda la imagen.
           video.play().catch(() => undefined);
         } else {
@@ -41,12 +58,11 @@ export function ClipEnBucle({ src, poster, descripcion = "", className }: ClipEn
     );
     observador.observe(video);
     return () => observador.disconnect();
-  }, [enPausa]);
+  }, [enPausa, activo, src, conLiviano]);
 
   return (
     <video
       ref={ref}
-      src={assetUrl(src)}
       poster={assetUrl(poster)}
       muted
       loop

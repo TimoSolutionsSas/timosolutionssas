@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { InvitacionMovimiento } from "@/components/common/InvitacionMovimiento";
 import { AvisoDeclara } from "@/components/layout/AvisoDeclara";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -18,6 +19,7 @@ export function MainLayout() {
       </a>
       <AvisoDeclara />
       <Navbar />
+      <InvitacionMovimiento />
       <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>

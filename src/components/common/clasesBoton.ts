@@ -2,12 +2,12 @@ import { cn } from "@/utils/cn";
 import type { ButtonProps } from "@/interfaces/component-props";
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-action text-white hover:bg-primary-dark",
-  secondary: "bg-secondary text-white hover:bg-primary-dark",
+  primary: "se-llena bg-action text-white",
+  secondary: "se-llena bg-secondary text-white",
   outline:
     "border border-foreground/25 bg-transparent text-foreground hover:border-primary hover:text-primary",
   ghost: "bg-transparent text-foreground hover:bg-background-alt",
-  whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-dark",
+  whatsapp: "se-llena bg-whatsapp text-white [--llena:#0C5F33]",
 };
 
 const SIZE_CLASSES: Record<NonNullable<ButtonProps["size"]>, string> = {
@@ -23,7 +23,7 @@ export function clasesBoton(
   className?: string
 ) {
   return cn(
-    "focus-ring inline-flex items-center justify-center !rounded-[10px] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60",
+    "focus-ring inline-flex items-center justify-center !rounded-[10px] font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className

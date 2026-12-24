@@ -1,3 +1,4 @@
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { DsmAppWindow } from "./DsmAppWindow";
@@ -108,9 +109,9 @@ export function DsmRecorrido() {
     <section id="recorrido" className="bg-[#eef2f7] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-10 max-w-2xl">
-          <h2 className="font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
+          <TituloSeccion className="tracking-normal font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
             Ocho momentos de una declaración, resueltos
-          </h2>
+          </TituloSeccion>
           <p className="mt-4 font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
             Cada pantalla responde una pregunta concreta que hoy deja a la gente atascada. Toca
             cualquiera para verla.

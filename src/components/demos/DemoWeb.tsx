@@ -1,4 +1,4 @@
-import { assetUrl } from "@/utils/assetUrl";
+import { ClipEnBucle } from "@/components/common/ClipEnBucle";
 
 /** Ventana de navegador con un trabajo real del sitio: el portátil en 3D. */
 export function DemoWeb() {
@@ -16,15 +16,13 @@ export function DemoWeb() {
               timosolutionssas.com/laptop-3d
             </span>
           </div>
-          <img
-            src={assetUrl("/images/trabajos/portatil-3d.webp")}
-            alt="Portátil abierto por capas en 3D, con cada pieza señalada"
-            loading="lazy"
-            decoding="async"
-            width={1280}
-            height={720}
-            className="aspect-video w-full object-cover"
-          />
+          <div className="aspect-video bg-[#050914]">
+            <ClipEnBucle
+              src="/videos/portatil-3d.mp4"
+              poster="/images/posters/portatil-3d.webp"
+              descripcion="Portátil en 3D que gira y se abre por capas"
+            />
+          </div>
         </div>
         <figcaption className="mt-4 text-[15px] leading-snug text-[#24406a]">
           Un portátil en 3D que se gira y se explora por piezas.

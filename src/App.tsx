@@ -3,6 +3,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import { ToastProvider } from "@/components/common/Toast";
 import { TransicionPunto } from "@/components/common/TransicionPunto";
+import { RastroPuntero } from "@/components/common/RastroPuntero";
 import { AppRoutes } from "@/routes";
 import { useSinMovimiento } from "@/utils/movimiento";
 
@@ -19,6 +20,7 @@ export default function App() {
         <ToastProvider>
           <BrowserRouter basename={import.meta.env.BASE_URL}>
             <TransicionPunto />
+            <RastroPuntero />
             <AppRoutes />
           </BrowserRouter>
         </ToastProvider>

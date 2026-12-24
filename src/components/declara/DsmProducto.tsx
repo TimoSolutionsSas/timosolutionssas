@@ -1,3 +1,5 @@
+import { TituloSeccion } from "@/components/common/TituloSeccion";
+import { useEntrada } from "@/utils/entrada";
 import { DETECCIONES, PILARES } from "./dsmData";
 
 const TONO_DETECCION = {
@@ -13,22 +15,24 @@ const TONO_DETECCION = {
  * paso, y por eso se presenta aparte.
  */
 export function DsmProducto() {
+  const pasos = useEntrada<HTMLOListElement>("sube", true);
+
   const [leer, cruzar, calcular, silencio] = PILARES;
   const secuencia = [leer, cruzar, calcular];
 
   return (
     <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="max-w-[22ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
+        <TituloSeccion className="tracking-normal max-w-[22ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
           Un motor de extracción, cruce y cálculo
-        </h2>
+        </TituloSeccion>
         <p className="mt-4 max-w-[64ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
           No es una calculadora ni una plantilla de Excel. Está construido sobre el Estatuto
           Tributario colombiano y verificado contra declaraciones reales ya presentadas ante la DIAN.
         </p>
 
         {/* La secuencia de procesamiento */}
-        <ol className="mt-14 flex flex-col gap-12">
+        <ol ref={pasos} className="mt-14 flex flex-col gap-12">
           {secuencia.map((p, i) => (
             <li key={p.titulo} className="grid gap-6 md:grid-cols-[auto_1fr] md:gap-10">
               <div className="flex items-start gap-4 md:flex-col md:items-center md:gap-0">

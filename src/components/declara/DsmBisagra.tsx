@@ -1,3 +1,4 @@
+import { useEntrada } from "@/utils/entrada";
 import { REPARTO_TRABAJO } from "./dsmData";
 
 /**
@@ -6,10 +7,15 @@ import { REPARTO_TRABAJO } from "./dsmData";
  * sola afirmación — y el punto donde la página pasa de oscuro a claro.
  */
 export function DsmBisagra() {
+  const frase = useEntrada<HTMLParagraphElement>("titulo");
+  const barra = useEntrada<HTMLDivElement>();
+  const mecanico = useEntrada<HTMLUListElement>("sube", true);
+  const criterio = useEntrada<HTMLUListElement>("sube", true);
+
   return (
     <section className="bg-[#f4f6fa] py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <p className="mx-auto max-w-[24ch] text-center font-serif text-[30px] font-semibold leading-[1.15] text-[#071d42] sm:text-[42px]">
+        <p ref={frase} className="mx-auto max-w-[24ch] text-center font-serif text-[30px] font-semibold leading-[1.15] text-[#071d42] sm:text-[42px]">
           El trabajo es 90% mecánico y 10% criterio.
         </p>
         <p className="mx-auto mt-5 max-w-[52ch] text-center font-sans text-[17px] leading-relaxed text-[#3f5063]">
@@ -18,9 +24,9 @@ export function DsmBisagra() {
         </p>
 
         {/* La barra: una sola imagen del reparto */}
-        <div className="mx-auto mt-12 max-w-3xl">
+        <div ref={barra} className="mx-auto mt-12 max-w-3xl">
           <div className="flex h-14 overflow-hidden rounded-md">
-            <div className="flex w-[90%] items-center justify-center bg-[#1668d6]">
+            <div className="se-traza flex w-[90%] items-center justify-center bg-[#1668d6]">
               <span className="font-sans text-[15px] font-semibold text-white">
                 90% · la máquina
               </span>
@@ -41,7 +47,7 @@ export function DsmBisagra() {
             <h3 className="font-sans text-[15.5px] font-semibold text-[#1668d6]">
               Lo que la máquina debe hacer
             </h3>
-            <ul className="mt-4 flex flex-col gap-3">
+            <ul ref={mecanico} className="mt-4 flex flex-col gap-3">
               {REPARTO_TRABAJO.mecanico.map((t) => (
                 <li
                   key={t}
@@ -56,7 +62,7 @@ export function DsmBisagra() {
             <h3 className="font-sans text-[15.5px] font-semibold text-[#0e7a56]">
               Lo que solo un humano decide
             </h3>
-            <ul className="mt-4 flex flex-col gap-3">
+            <ul ref={criterio} className="mt-4 flex flex-col gap-3">
               {REPARTO_TRABAJO.criterio.map((t) => (
                 <li
                   key={t}

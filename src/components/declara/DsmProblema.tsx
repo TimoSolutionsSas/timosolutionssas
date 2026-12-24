@@ -1,4 +1,6 @@
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { ETAPAS_CONTADOR, MIEDOS_CIUDADANO } from "./dsmData";
+import { useEntrada } from "@/utils/entrada";
 
 /**
  * El problema, contado desde los dos lados: el ciudadano que no entiende y
@@ -6,12 +8,14 @@ import { ETAPAS_CONTADOR, MIEDOS_CIUDADANO } from "./dsmData";
  * oscuro — la página no se aclara hasta la bisagra del 90/10.
  */
 export function DsmProblema() {
+  const miedos = useEntrada<HTMLUListElement>("sube", true);
+  const etapas = useEntrada<HTMLDivElement>("sube", true);
   return (
     <section className="bg-[#0a2a5e] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="max-w-[20ch] font-serif text-3xl font-semibold leading-tight text-white sm:text-[38px]">
+        <TituloSeccion className="tracking-normal max-w-[20ch] font-serif text-3xl font-semibold leading-tight text-white sm:text-[38px]">
           El problema tiene dos caras, y ninguna es culpa de quien la vive
-        </h2>
+        </TituloSeccion>
 
         {/* Cara 1 · el ciudadano */}
         <div className="mt-14">
@@ -23,7 +27,7 @@ export function DsmProblema() {
             todos sean dinero que entró. Esto es lo que realmente le pasa:
           </p>
 
-          <ul className="mt-8 flex flex-col gap-px overflow-hidden rounded-md bg-white/10">
+          <ul ref={miedos} className="mt-8 flex flex-col gap-px overflow-hidden rounded-md bg-white/10">
             {MIEDOS_CIUDADANO.map((m) => (
               <li
                 key={m.situacion}
@@ -57,14 +61,14 @@ export function DsmProblema() {
             cliente:
           </p>
 
-          <div className="mt-8 flex flex-col gap-3">
+          <div ref={etapas} className="mt-8 flex flex-col gap-3">
             {ETAPAS_CONTADOR.map((e) => (
               <div key={e.etapa} className="grid gap-2 md:grid-cols-[1fr_1.6fr_auto] md:items-center md:gap-6">
                 <p className="font-sans text-[15.5px] font-medium text-white">{e.etapa}</p>
                 <div className="flex items-center gap-4">
                   <div className="h-[7px] flex-1 overflow-hidden rounded-full bg-white/10">
                     <div
-                      className="h-full rounded-full bg-[#7fb0f5]"
+                      className="se-traza h-full rounded-full bg-[#7fb0f5]"
                       style={{ width: `${(e.max / 90) * 100}%` }}
                     />
                   </div>

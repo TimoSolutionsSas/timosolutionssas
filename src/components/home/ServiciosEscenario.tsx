@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { DEMOS } from "@/components/demos";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { SERVICIOS } from "@/data/servicios";
 import { cn } from "@/utils/cn";
+import { useSinMovimiento } from "@/utils/movimiento";
 
 /**
  * Los cuatro servicios. En pantalla grande, el texto avanza a la izquierda y
@@ -14,6 +16,12 @@ import { cn } from "@/utils/cn";
 export function ServiciosEscenario() {
   const [{ actual, previo }, setEscena] = useState({ actual: 0, previo: 0 });
   const bloques = useRef<(HTMLElement | null)[]>([]);
+  const columna = useRef<HTMLDivElement>(null);
+  const quieto = useSinMovimiento();
+  const { scrollYProgress } = useScroll({ target: columna, offset: ["start center", "end center"] });
+  const suave = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
+  const avance = quieto ? scrollYProgress : suave;
+  const top = useTransform(avance, (p) => `${p * 100}%`);
 
   useEffect(() => {
     const observador = new IntersectionObserver(
@@ -40,7 +48,14 @@ export function ServiciosEscenario() {
         />
 
         <div className="lg:grid lg:grid-cols-[1fr_1.18fr] lg:gap-16">
-          <div>
+          <div ref={columna} className="relative lg:pl-12">
+            <span aria-hidden className="absolute inset-y-0 left-[7px] hidden w-0.5 bg-border lg:block">
+              <motion.span style={{ scaleY: avance }} className="block h-full w-full origin-top bg-primary" />
+              <motion.span
+                style={{ top }}
+                className="absolute left-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-primary ring-[6px] ring-primary/20"
+              />
+            </span>
             {SERVICIOS.map((s, i) => {
               const Demo = DEMOS[s.slug];
               return (
@@ -49,12 +64,12 @@ export function ServiciosEscenario() {
                   ref={(el) => {
                     bloques.current[i] = el;
                   }}
-                  className="pb-16 lg:flex lg:min-h-[74vh] lg:flex-col lg:justify-center lg:pb-0"
+                  className="pb-16 lg:flex lg:min-h-[68vh] lg:flex-col lg:justify-center lg:pb-0"
                 >
                   <div
                     className={cn(
-                      "transition-opacity duration-500",
-                      i !== actual && "lg:opacity-45"
+                      "transition-[opacity,transform] duration-500 ease-out",
+                      i !== actual && "lg:translate-x-3 lg:opacity-40"
                     )}
                   >
                     <h3 className="titulo-2">{s.nombre}</h3>

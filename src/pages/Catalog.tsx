@@ -4,12 +4,14 @@ import { FiFilter, FiX } from "react-icons/fi";
 import { SEO } from "@/components/common/SEO";
 import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
 import { EnlaceWhatsApp } from "@/components/common/EnlaceWhatsApp";
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { Pagination } from "@/components/common/Pagination";
 import { ProductCard } from "@/components/product/Card";
 import { Filters, type CatalogFiltersState } from "@/components/product/Filters";
 import { productRepository } from "@/services/productRepository";
 import { MAX_PRICE_RANGE, type SortOption } from "@/config/catalog";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useEntrada } from "@/utils/entrada";
 import benefits from "@/data/benefits.json";
 import faqs from "@/data/faqs.json";
 import { Preguntas } from "@/components/shared/Preguntas";
@@ -43,6 +45,7 @@ function SoporteTecnico() {
   });
   const [page, setPage] = useState(Number(searchParams.get("pagina")) || 1);
   const resultados = useRef<HTMLDivElement>(null);
+  const ventajas = useEntrada<HTMLDListElement>("sube", true);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   const debouncedSearch = useDebounce(filters.search, 300);
@@ -197,10 +200,10 @@ function SoporteTecnico() {
 
       <section className="section-y bg-background-alt">
         <div className="container-page">
-          <h2 className="titulo-2 max-w-[20ch]">Cómo atendemos tu equipo</h2>
-          <dl className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <TituloSeccion className="max-w-[20ch]">Cómo atendemos tu equipo</TituloSeccion>
+          <dl ref={ventajas} className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b) => (
-              <div key={b.id} className="border-t-2 border-primary/60 pt-5">
+              <div key={b.id} className="regla pt-6">
                 <dt className="text-xl font-semibold leading-snug">{b.title}</dt>
                 <dd className="mt-2 leading-relaxed text-foreground-muted">{b.description}</dd>
               </div>

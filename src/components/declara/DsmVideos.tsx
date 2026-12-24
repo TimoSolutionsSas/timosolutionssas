@@ -1,28 +1,33 @@
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { FiPlay } from "react-icons/fi";
 import { CineVideo } from "@/components/common/CineVideo";
 import { VIDEOS_DECLARA } from "@/data/videos";
 import { assetUrl } from "@/utils/assetUrl";
+import { useEntrada } from "@/utils/entrada";
+import { inclinar } from "@/utils/inclinacion";
 
 export function DsmVideos() {
+  const lista = useEntrada<HTMLUListElement>("sube", true);
+
   return (
     <section id="videos" className="bg-[#eef4fb] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="max-w-[22ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
+        <TituloSeccion className="tracking-normal max-w-[22ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
           Míralo en menos de un minuto
-        </h2>
+        </TituloSeccion>
         <p className="mt-4 max-w-[58ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
           Tres videos cortos sobre lo que más preocupa: los papeles, la DIAN y tus datos.
         </p>
 
-        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 sin-barra sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-7 sm:overflow-visible sm:px-0">
+        <ul ref={lista} className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 sin-barra sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-7 sm:overflow-visible sm:px-0">
           {VIDEOS_DECLARA.map((video) => (
-            <li key={video.src} className="w-[74vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none">
+            <li key={video.src} {...inclinar(9)} className="se-inclina w-[74vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none">
               <CineVideo
                 video={video}
                 etiqueta={`Ver el video ${video.titulo}, ${video.duracion}`}
                 className="focus-ring group block w-full !rounded-[18px] text-left"
               >
-                <span className="relative block aspect-[9/14] overflow-hidden rounded-[18px] bg-[#071d42]">
+                <span className="relative block aspect-[9/14] overflow-hidden rounded-[18px] bg-[#071d42] shadow-[0_36px_60px_-36px_rgba(7,29,66,0.9)]">
                   <img
                     src={assetUrl(video.poster)}
                     alt=""

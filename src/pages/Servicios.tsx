@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/common/SEO";
 import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
+import { TituloSeccion } from "@/components/common/TituloSeccion";
+import { PanelesServicios } from "@/components/servicios/PanelesServicios";
 import { Cierre } from "@/components/shared/Cierre";
 import { Preguntas } from "@/components/shared/Preguntas";
 import { Proceso } from "@/components/shared/Proceso";
 import { PREGUNTAS_GENERALES, SERVICIOS, type ServicioSlug } from "@/data/servicios";
+import { useEntrada } from "@/utils/entrada";
 
 /** Lo que la gente dice cuando todavía no sabe el nombre del servicio. */
 const NECESIDADES: { frase: string; slug: ServicioSlug }[] = [
@@ -19,6 +22,8 @@ const NECESIDADES: { frase: string; slug: ServicioSlug }[] = [
 ];
 
 export default function Servicios() {
+  const necesidades = useEntrada<HTMLUListElement>("sube", true);
+
   return (
     <>
       <SEO
@@ -32,41 +37,26 @@ export default function Servicios() {
         entradilla="Si ya sabes qué buscas, entra directo. Si no, más abajo puedes escoger la frase que más se parece a lo que te pasa."
       />
 
-      <section className="section-y !pt-6 md:!pt-10">
+      <section className="section-y !pt-10 md:!pt-14">
         <div className="container-page">
-          <ul className="border-b border-border">
-            {SERVICIOS.map(({ slug, nombre, resumen, icono: Icono }) => (
-              <li key={slug} className="border-t border-border first:border-t-0">
-                <Link
-                  to={`/servicios/${slug}`}
-                  className="focus-ring group grid items-center gap-x-8 gap-y-3 py-9 md:grid-cols-[56px_1fr_1.3fr]"
-                >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-background-alt text-primary transition-colors duration-300 group-hover:bg-action group-hover:text-white">
-                    <Icono size={24} aria-hidden />
-                  </span>
-                  <h2 className="titulo-2 transition-colors group-hover:text-primary">{nombre}</h2>
-                  <p className="entradilla">{resumen}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <PanelesServicios />
         </div>
       </section>
 
       <section className="pb-20 md:pb-28">
         <div className="container-page">
-          <h2 className="titulo-2 max-w-[18ch]">¿Cuál se parece a lo que te pasa?</h2>
-          <ul className="mt-10 grid gap-3 md:grid-cols-2">
+          <TituloSeccion className="max-w-[18ch]">¿Cuál se parece a lo que te pasa?</TituloSeccion>
+          <ul ref={necesidades} className="mt-10 grid gap-3 md:grid-cols-2">
             {NECESIDADES.map(({ frase, slug }) => {
               const servicio = SERVICIOS.find((s) => s.slug === slug)!;
               return (
                 <li key={frase}>
                   <Link
                     to={`/servicios/${slug}`}
-                    className="focus-ring group flex h-full flex-col justify-between gap-1.5 !rounded-[14px] border border-border bg-background p-5 transition-colors hover:border-primary sm:flex-row sm:items-center sm:gap-6"
+                    className="focus-ring se-llena group flex h-full flex-col justify-between gap-1.5 !rounded-[14px] border border-border bg-background p-5 transition-colors duration-300 [--llena:rgb(var(--color-action))] hover:border-action hover:text-white sm:flex-row sm:items-center sm:gap-6"
                   >
                     <span className="text-lg leading-snug">{frase}</span>
-                    <span className="shrink-0 font-semibold text-primary group-hover:underline sm:max-w-[9.5rem] sm:text-right">
+                    <span className="shrink-0 font-semibold text-primary transition-colors duration-300 group-hover:text-white sm:max-w-[9.5rem] sm:text-right">
                       {servicio.nombre}
                     </span>
                   </Link>

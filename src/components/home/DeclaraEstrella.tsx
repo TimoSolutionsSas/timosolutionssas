@@ -4,10 +4,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { FiPlay } from "react-icons/fi";
 import { VERSIONES } from "@/components/declara/dsmData";
 import { CineVideo } from "@/components/common/CineVideo";
+import { ClipEnBucle } from "@/components/common/ClipEnBucle";
 import { EnlaceWhatsApp } from "@/components/common/EnlaceWhatsApp";
 import { WHATSAPP_MESSAGES } from "@/config/site";
 import { VIDEOS_DECLARA } from "@/data/videos";
-import { assetUrl } from "@/utils/assetUrl";
+import { useEntrada } from "@/utils/entrada";
+import { inclinar } from "@/utils/inclinacion";
 import { useSinMovimiento } from "@/utils/movimiento";
 
 const PERSONAL = VERSIONES[0];
@@ -34,6 +36,7 @@ const RAZONES = [
  */
 export function DeclaraEstrella() {
   const seccion = useRef<HTMLElement>(null);
+  const razones = useEntrada<HTMLUListElement>("sube", true);
   const quieto = useSinMovimiento();
   const [animar, setAnimar] = useState(false);
   const { scrollYProgress } = useScroll({ target: seccion, offset: ["start 0.95", "start 0.25"] });
@@ -60,9 +63,9 @@ export function DeclaraEstrella() {
               escrito de dónde salió cada número.
             </p>
 
-            <ul className="mt-9 grid gap-6 sm:grid-cols-3">
+            <ul ref={razones} className="mt-9 grid gap-6 sm:grid-cols-3 [--color-primary:120_175_240]">
               {RAZONES.map((r) => (
-                <li key={r.titulo} className="border-t-2 border-[#4f8fe0] pt-4">
+                <li key={r.titulo} className="regla pt-5">
                   <h3 className="text-[17px] font-semibold leading-snug [font-stretch:100%]">{r.titulo}</h3>
                   <p className="mt-2 text-[15.5px] leading-relaxed text-[#c3d6ef]">{r.detalle}</p>
                 </li>
@@ -78,7 +81,7 @@ export function DeclaraEstrella() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/declarasinmiedo"
-                className="focus-ring inline-flex min-h-[54px] items-center !rounded-[10px] bg-white px-6 text-[17px] font-semibold text-[#071d42] transition-colors hover:bg-[#cfe2fb]"
+                className="focus-ring inline-flex min-h-[54px] items-center !rounded-[10px] se-llena bg-white px-6 text-[17px] font-semibold text-[#071d42] [--llena:#cfe2fb]"
               >
                 Conocer DeclaraSinMiedo
               </Link>
@@ -89,30 +92,30 @@ export function DeclaraEstrella() {
             </p>
           </div>
 
-          <CineVideo
-            video={VIDEOS_DECLARA[0]}
-            etiqueta={`Ver el video ${VIDEOS_DECLARA[0].titulo}, ${VIDEOS_DECLARA[0].duracion}`}
-            className="focus-ring group relative mx-auto block aspect-[9/14] w-full max-w-[340px] overflow-hidden !rounded-[22px] text-left"
-          >
-            <img
-              src={assetUrl(VIDEOS_DECLARA[0].poster)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-            <span className="absolute inset-x-4 bottom-4 flex items-center gap-3.5 rounded-[14px] bg-white p-3 text-[#071d42]">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1668d6] text-white">
-                <FiPlay size={19} className="ml-0.5" aria-hidden />
-              </span>
-              <span className="leading-snug">
-                <span className="block font-semibold">{VIDEOS_DECLARA[0].titulo}</span>
-                <span className="block text-[15px] text-[#3f5779]">
-                  Míralo en {VIDEOS_DECLARA[0].duracion.replace("0:", "")} segundos
+          <div {...inclinar(10)} className="se-inclina mx-auto w-full max-w-[340px]">
+            <CineVideo
+              video={VIDEOS_DECLARA[0]}
+              etiqueta={`Ver el video ${VIDEOS_DECLARA[0].titulo}, ${VIDEOS_DECLARA[0].duracion}`}
+              className="focus-ring group relative block aspect-[9/14] w-full overflow-hidden !rounded-[22px] text-left shadow-[0_50px_90px_-40px_rgba(0,0,0,0.9)]"
+            >
+              <ClipEnBucle
+                src="/videos/dsm-avance.mp4"
+                poster={VIDEOS_DECLARA[0].poster}
+                className="object-top"
+              />
+              <span className="absolute inset-x-4 bottom-4 flex items-center gap-3.5 rounded-[14px] bg-white p-3 text-[#071d42]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1668d6] text-white transition-transform duration-300 group-hover:scale-110">
+                  <FiPlay size={19} className="ml-0.5" aria-hidden />
+                </span>
+                <span className="leading-snug">
+                  <span className="block font-semibold">{VIDEOS_DECLARA[0].titulo}</span>
+                  <span className="block text-[15px] text-[#3f5779]">
+                    Míralo en {VIDEOS_DECLARA[0].duracion.replace("0:", "")} segundos
+                  </span>
                 </span>
               </span>
-            </span>
-          </CineVideo>
+            </CineVideo>
+          </div>
         </div>
       </motion.div>
     </section>

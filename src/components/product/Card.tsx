@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { CatalogItem } from "@/types/product";
 import { formatItemPrice } from "@/utils/formatPrice";
+import { useEntrada } from "@/utils/entrada";
 import { whatsAppUrlForItem } from "@/utils/whatsapp";
 import { CATEGORY_LABELS } from "@/config/catalog";
 import { Badge } from "@/components/common/Badge";
@@ -10,9 +11,10 @@ import { IconoCategoria } from "./IconoCategoria";
 
 export function ProductCard({ item }: { item: CatalogItem }) {
   const image = item.images[0];
+  const tarjeta = useEntrada<HTMLElement>();
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-border bg-background transition-[border-color,box-shadow] duration-300 hover:border-primary/60 hover:shadow-card-hover">
+    <article ref={tarjeta} className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-border bg-background transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover">
       <div className="relative">
         <ImageWithFallback
           src={image}

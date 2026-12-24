@@ -3,6 +3,7 @@ import { FiCheck } from "react-icons/fi";
 import { EnlaceWhatsApp } from "@/components/common/EnlaceWhatsApp";
 import { productRepository } from "@/services/productRepository";
 import { WHATSAPP_MESSAGES } from "@/config/site";
+import { useEntrada } from "@/utils/entrada";
 import { formatItemPrice } from "@/utils/formatPrice";
 
 /**
@@ -14,12 +15,14 @@ export function PlanesWeb() {
     (a, b) => a.price - b.price
   );
 
+  const lista = useEntrada<HTMLUListElement>("sube", true);
+
   return (
-    <ul className="border-b border-border">
+    <ul ref={lista}>
       {planes.map((plan) => (
         <li
           key={plan.id}
-          className="grid gap-x-10 gap-y-5 border-t border-border py-8 lg:grid-cols-[1.25fr_1.25fr_auto]"
+          className="regla grid gap-x-10 gap-y-5 py-8 lg:grid-cols-[1.25fr_1.25fr_auto]"
         >
           <div>
             <h3 className="titulo-3">{plan.name}</h3>

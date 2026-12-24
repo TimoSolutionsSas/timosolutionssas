@@ -1,5 +1,6 @@
 import { FiPause, FiPlay } from "react-icons/fi";
 import { VOCES } from "@/data/videos";
+import { useEntrada } from "@/utils/entrada";
 import { useVoz } from "./useVoz";
 
 /** Alturas fijas (de 0 a 1) para que el dibujo de la voz no cambie al recargar. */
@@ -8,9 +9,10 @@ const ONDA = [0.3, 0.55, 0.9, 0.6, 1, 0.45, 0.75, 0.35, 0.85, 0.5, 0.95, 0.4, 0.
 /** Las voces de los videos, para escuchar antes de escoger. */
 export function Voces() {
   const { sonando, alternar } = useVoz();
+  const lista = useEntrada<HTMLUListElement>("sube", true);
 
   return (
-    <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+    <ul ref={lista} className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
       {VOCES.map((v) => {
         const activa = sonando === v.id;
         return (

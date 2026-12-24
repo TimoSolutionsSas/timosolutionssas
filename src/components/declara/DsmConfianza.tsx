@@ -1,25 +1,29 @@
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { useState } from "react";
 import { FiChevronDown, FiSlash } from "react-icons/fi";
 import { LIMITES, PREGUNTAS, SEGURIDAD } from "./dsmData";
 import { cn } from "@/utils/cn";
+import { useEntrada } from "@/utils/entrada";
 
 export function DsmConfianza() {
+  const seguridad = useEntrada<HTMLDListElement>("sube", true);
+  const limites = useEntrada<HTMLUListElement>("sube", true);
   const [abierta, setAbierta] = useState<number | null>(0);
 
   return (
     <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Privacidad */}
-        <h2 className="max-w-[24ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
+        <TituloSeccion className="tracking-normal max-w-[24ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
           Tus datos financieros no van a ninguna parte
-        </h2>
+        </TituloSeccion>
         <p className="mt-4 max-w-[62ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
           No es una promesa de política de privacidad: es una consecuencia de cómo está construido el
           producto. Funciona completamente en tu computador, sin nube y sin enviar información a
           ningún servidor — ni siquiera al fabricante.
         </p>
 
-        <dl className="mt-10 grid gap-x-12 gap-y-7 md:grid-cols-2">
+        <dl ref={seguridad} className="mt-10 grid gap-x-12 gap-y-7 md:grid-cols-2">
           {SEGURIDAD.map((s) => (
             <div key={s.caracteristica} className="border-t border-[#e3e9f1] pt-4">
               <dt className="font-sans text-[16.5px] font-semibold text-[#14202e]">
@@ -42,7 +46,7 @@ export function DsmConfianza() {
             están declarados dentro de la propia aplicación, no solo aquí.
           </p>
 
-          <ul className="mt-9 grid gap-7 md:grid-cols-2">
+          <ul ref={limites} className="mt-9 grid gap-7 md:grid-cols-2">
             {LIMITES.map((l) => (
               <li key={l.titulo} className="flex gap-3.5">
                 <FiSlash className="mt-1 shrink-0 text-[#f0a9a4]" size={16} />

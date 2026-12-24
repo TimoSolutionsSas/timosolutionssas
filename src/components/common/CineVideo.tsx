@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { FiX } from "react-icons/fi";
 import { assetUrl } from "@/utils/assetUrl";
 import { puntoDelEvento } from "@/utils/transicionPunto";
+import { videoSegunPantalla } from "@/utils/videoSegunPantalla";
 
 export interface VideoParaCine {
   src: string;
@@ -76,7 +77,9 @@ export function CineVideo({ video, className, children, etiqueta }: CineVideoPro
                 </button>
               </div>
               <video
-                src={assetUrl(video.src)}
+                src={assetUrl(
+                  videoSegunPantalla(video.src, Math.min(window.innerWidth, (window.innerHeight * 9) / 16))
+                )}
                 poster={assetUrl(video.poster)}
                 controls
                 autoPlay

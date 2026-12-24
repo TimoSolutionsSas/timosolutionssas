@@ -48,8 +48,8 @@ function suscribir(aviso: Aviso) {
   return () => avisos.delete(aviso);
 }
 
-export function alternarMovimiento() {
-  eleccion = buclesEnPausa();
+export function elegirMovimiento(conMovimiento: boolean) {
+  eleccion = conMovimiento;
   try {
     window.localStorage.setItem(CLAVE, eleccion ? "si" : "no");
   } catch {
@@ -57,6 +57,19 @@ export function alternarMovimiento() {
   }
   document.documentElement.toggleAttribute("data-quieto", !eleccion);
   avisos.forEach((aviso) => aviso());
+}
+
+export function alternarMovimiento() {
+  elegirMovimiento(buclesEnPausa());
+}
+
+function convieneInvitar(): boolean {
+  return leerEleccion() === null && prefiereMenosMovimiento();
+}
+
+/** true cuando el sistema apagó el movimiento y el visitante no ha escogido. */
+export function useInvitarMovimiento(): boolean {
+  return useSyncExternalStore(suscribir, convieneInvitar, () => false);
 }
 
 /** true cuando los bucles deben estar quietos. En el servidor, quietos. */

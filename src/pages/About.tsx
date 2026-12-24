@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/common/SEO";
 import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
+import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { Cierre } from "@/components/shared/Cierre";
+import { useEntrada } from "@/utils/entrada";
 
 const PRINCIPIOS = [
   {
@@ -23,6 +25,9 @@ const PRINCIPIOS = [
 ];
 
 export default function About() {
+  const historia = useEntrada<HTMLDivElement>("sube", true);
+  const principios = useEntrada<HTMLDListElement>("sube", true);
+
   return (
     <>
       <SEO
@@ -38,8 +43,8 @@ export default function About() {
 
       <section className="section-y">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-          <h2 className="titulo-2">Nuestra historia</h2>
-          <div className="entradilla flex max-w-[62ch] flex-col gap-5">
+          <TituloSeccion className="self-start lg:sticky lg:top-28">Nuestra historia</TituloSeccion>
+          <div ref={historia} className="entradilla flex max-w-[62ch] flex-col gap-5">
             <p>
               Empezamos reparando y mejorando computadores en Chía. Ahí aprendimos lo más importante: la
               gente no quiere saber cómo funciona la máquina, quiere que alguien le explique con claridad
@@ -64,10 +69,10 @@ export default function About() {
 
       <section className="section-y bg-background-alt">
         <div className="container-page">
-          <h2 className="titulo-2 max-w-[18ch]">Lo que puedes esperar de nosotros</h2>
-          <dl className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+          <TituloSeccion className="max-w-[18ch]">Lo que puedes esperar de nosotros</TituloSeccion>
+          <dl ref={principios} className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {PRINCIPIOS.map((p) => (
-              <div key={p.titulo} className="border-t-2 border-primary/60 pt-5">
+              <div key={p.titulo} className="regla pt-6">
                 <dt className="titulo-3">{p.titulo}</dt>
                 <dd className="mt-2.5 max-w-[52ch] leading-relaxed text-foreground-muted">{p.detalle}</dd>
               </div>

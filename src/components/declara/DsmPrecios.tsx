@@ -1,3 +1,5 @@
+import { TituloSeccion } from "@/components/common/TituloSeccion";
+import { useEntrada } from "@/utils/entrada";
 import { FiCheck, FiLock } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { buildWhatsAppUrl } from "@/config/site";
@@ -5,13 +7,16 @@ import { ACTIVACION, VERSION_GRATUITA, VERSIONES } from "./dsmData";
 import { cn } from "@/utils/cn";
 
 export function DsmPrecios() {
+  const licencias = useEntrada<HTMLDivElement>("sube", true);
+  const pasos = useEntrada<HTMLOListElement>("sube", true);
+
   return (
     <section id="precios" className="bg-[#eef2f7] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* La política de la versión gratuita, primero: es el argumento más fuerte */}
-        <h2 className="max-w-[26ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
+        <TituloSeccion className="tracking-normal max-w-[26ch] font-serif text-3xl font-semibold leading-tight text-[#071d42] sm:text-[38px]">
           Compruébalo con tus propios documentos antes de pagar nada
-        </h2>
+        </TituloSeccion>
         <p className="mt-4 max-w-[64ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
           Cualquiera puede descargar DeclaraSinMiedo y usarlo sin pagar, sin registro y sin límite de
           tiempo. Lo único reservado es el resultado que viniste a buscar — porque una prueba que no
@@ -54,7 +59,7 @@ export function DsmPrecios() {
           Pago único, sin suscripción y sin cobro por declaración
         </h3>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div ref={licencias} className="mt-8 grid gap-6 md:grid-cols-2">
           {VERSIONES.map((v) => (
             <div
               key={v.nombre}
@@ -165,7 +170,7 @@ export function DsmPrecios() {
         <h3 className="mt-20 font-serif text-[24px] font-semibold leading-snug text-[#071d42] sm:text-[28px]">
           Cómo se compra y se activa
         </h3>
-        <ol className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ol ref={pasos} className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
           {ACTIVACION.map((a, i) => (
             <li key={a.paso} className="border-t-2 border-[#0a2a5e] pt-4">
               <p className="font-sans text-[14px] tabular-nums text-[#7c8b9c]">Paso {i + 1}</p>
