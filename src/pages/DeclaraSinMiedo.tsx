@@ -38,6 +38,18 @@ const DATOS_ESTRUCTURADOS = {
         priceCurrency: "COP",
       })),
     },
+    {
+      "@type": "WebApplication",
+      name: "¿Debo declarar renta? Prueba gratuita de DeclaraSinMiedo",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Cualquier navegador",
+      description:
+        "Responde seis preguntas y sabe si debes declarar renta en Colombia y cuál es tu fecha límite.",
+      url: SITE.pruebaDeclara,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "COP" },
+      publisher: { "@id": `${SITE.url}/#empresa` },
+    },
     ...VIDEOS_DECLARA.map((v) => ({
       "@type": "VideoObject",
       name: v.titulo,
@@ -84,6 +96,12 @@ export default function DeclaraSinMiedo() {
           </Link>
 
           <div className="flex items-center gap-2">
+            <a
+              href={SITE.pruebaDeclara}
+              className="focus-ring hidden rounded-md px-3 py-2 font-sans text-[15px] font-medium text-white/75 transition-colors hover:text-white sm:block"
+            >
+              Prueba gratis
+            </a>
             <a
               href="#precios"
               className="focus-ring hidden rounded-md px-3 py-2 font-sans text-[15px] font-medium text-white/75 transition-colors hover:text-white sm:block"

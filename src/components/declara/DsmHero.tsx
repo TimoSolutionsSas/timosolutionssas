@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FiArrowDown } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { buildWhatsAppUrl } from "@/config/site";
+import { buildWhatsAppUrl, SITE } from "@/config/site";
 import { assetUrl } from "@/utils/assetUrl";
 
 /**
@@ -59,8 +59,14 @@ export function DsmHero() {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a
-              href="#recorrido"
+              href={SITE.pruebaDeclara}
               className="focus-ring inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 font-sans text-[15.5px] font-semibold text-[#071d42] transition-colors hover:bg-[#dce8f8]"
+            >
+              ¿Debo declarar? Pruébalo gratis
+            </a>
+            <a
+              href="#recorrido"
+              className="focus-ring inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3 font-sans text-[15.5px] font-semibold text-white transition-colors hover:border-white/60"
             >
               Ver la aplicación por dentro
               <FiArrowDown size={15} />

@@ -6,7 +6,7 @@ import { VERSIONES } from "@/components/declara/dsmData";
 import { CineVideo } from "@/components/common/CineVideo";
 import { ClipEnBucle } from "@/components/common/ClipEnBucle";
 import { EnlaceWhatsApp } from "@/components/common/EnlaceWhatsApp";
-import { WHATSAPP_MESSAGES } from "@/config/site";
+import { SITE, WHATSAPP_MESSAGES } from "@/config/site";
 import { VIDEOS_DECLARA } from "@/data/videos";
 import { useEntrada } from "@/utils/entrada";
 import { inclinar } from "@/utils/inclinacion";
@@ -79,14 +79,24 @@ export function DeclaraEstrella() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={SITE.pruebaDeclara}
+                className="focus-ring inline-flex min-h-[54px] items-center !rounded-[10px] se-llena bg-white px-6 text-[17px] font-semibold text-[#071d42] [--llena:#cfe2fb]"
+              >
+                ¿Debo declarar? Pruébalo gratis
+              </a>
               <Link
                 to="/declarasinmiedo"
-                className="focus-ring inline-flex min-h-[54px] items-center !rounded-[10px] se-llena bg-white px-6 text-[17px] font-semibold text-[#071d42] [--llena:#cfe2fb]"
+                className="focus-ring inline-flex min-h-[54px] items-center !rounded-[10px] border border-white/40 px-6 text-[17px] font-semibold text-white transition-colors hover:border-white"
               >
                 Conocer DeclaraSinMiedo
               </Link>
               <EnlaceWhatsApp mensaje={WHATSAPP_MESSAGES.demoDeclara}>Pedir una demostración</EnlaceWhatsApp>
             </div>
+            <p className="mt-5 max-w-[58ch] text-[15.5px] leading-relaxed text-[#c3d6ef]">
+              La prueba gratuita abre en tu navegador, sin instalar nada: te dice si debes declarar
+              renta y cuál es tu fecha límite.
+            </p>
             <p className="mt-6 text-[14.5px] text-[#9fb8d8]">
               Aplicación independiente: no es un servicio de la DIAN.
             </p>

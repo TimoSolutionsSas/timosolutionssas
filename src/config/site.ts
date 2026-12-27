@@ -12,6 +12,8 @@ export const SITE = {
   //url: "https://timosolutionssas.github.io/timosolutionssas",
   url: "https://www.timosolutionssas.com",
   email: "gerencia@timosolutionssas.com",
+  // Prueba gratuita «¿Debo declarar renta?»: una página aparte, con su propio dominio.
+  pruebaDeclara: "https://declarasinmiedo.timosolutionssas.com/",
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || "573203935186",
   address: {
     line: "Conjunto San Valentín, Barrio El Cairo",
