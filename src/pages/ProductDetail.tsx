@@ -8,10 +8,12 @@ import { Button } from "@/components/common/Button";
 import { Gallery } from "@/components/product/Gallery";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { productRepository } from "@/services/productRepository";
+import { ALOJAMIENTO } from "@/config/alojamiento";
 import { CATEGORY_LABELS } from "@/config/catalog";
 import { formatItemPrice } from "@/utils/formatPrice";
 import { whatsAppUrlForItem, whatsAppUrlForPurchase } from "@/utils/whatsapp";
 import { IconoCategoria } from "@/components/product/IconoCategoria";
+import { PuntoAlojamiento } from "@/components/servicios/PuntoAlojamiento";
 import { NotFound } from "@/pages/NotFound";
 
 export default function ProductDetail() {
@@ -111,6 +113,18 @@ export default function ProductDetail() {
                   </li>
                 ))}
               </ul>
+
+              {item.usoWeb && (
+                <div className="rounded-xl bg-background-alt px-4 py-4 text-[15px]">
+                  <p className="flex items-start gap-2.5 font-semibold">
+                    <PuntoAlojamiento uso={item.usoWeb} />
+                    {ALOJAMIENTO[item.usoWeb].etiqueta}
+                  </p>
+                  <p className="mt-1.5 leading-relaxed text-foreground-muted">
+                    {ALOJAMIENTO[item.usoWeb].detalle}
+                  </p>
+                </div>
+              )}
 
               <div
                 className="grid grid-cols-1 gap-3 sm:grid-cols-2"

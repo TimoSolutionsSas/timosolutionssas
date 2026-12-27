@@ -21,16 +21,24 @@ export function Footer() {
             <Logo claro className="h-11 w-auto" />
           </Link>
           <p className="mt-6 max-w-[34ch] leading-relaxed text-white/75">{SITE.lema}</p>
-          <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-white/75">
+          {/* data-nosnippet: sale en todas las páginas y Google lo estaba mostrando
+              en lugar de la descripción de cada una. Solo se admite en div, span
+              y section. */}
+          <div data-nosnippet className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-white/75">
             Se dice «{SITE.nombreHablado}». Desarrollo de software e inteligencia artificial hecho en Chía,
             Colombia.
-          </p>
+          </div>
           <SocialLinks className="mt-6" />
         </div>
 
         <nav aria-label="Servicios">
           <h2 className={TITULO}>Servicios</h2>
           <ul>
+            <li>
+              <Link to="/servicios" className={CLASE_ENLACE}>
+                Todos los servicios
+              </Link>
+            </li>
             {SERVICIOS.map((s) => (
               <li key={s.slug}>
                 <Link to={`/servicios/${s.slug}`} className={CLASE_ENLACE}>

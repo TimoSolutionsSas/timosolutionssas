@@ -19,6 +19,12 @@ export type ProductCategory =
 
 export type CatalogCategory = ServiceCategory | ProductCategory;
 
+/**
+ * Para qué se usa la página, que es lo que decide dónde se puede publicar
+ * (ver src/config/alojamiento.ts).
+ */
+export type UsoWeb = "informa" | "pedidos" | "claves";
+
 export type PriceType = "fijo" | "desde" | "cotizar" | "rango";
 
 export interface CatalogItem {
@@ -36,6 +42,10 @@ export interface CatalogItem {
   compareAtPrice?: number;
   description: string;
   shortDescription: string;
+  /** Solo en los planes de páginas web. */
+  paraQuien?: string;
+  base?: string;
+  usoWeb?: UsoWeb;
   features: string[];
   duration?: string;
   warranty?: string;

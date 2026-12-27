@@ -77,14 +77,20 @@ export const SERVICIOS: Servicio[] = [
     ],
     precioTitulo: "Planes y precios",
     precio: [
-      "Los precios son de referencia. Te confirmamos el valor exacto antes de empezar, según el diseño y lo que necesites.",
+      "Los precios son de referencia. Te confirmamos el valor exacto antes de empezar, según el diseño y lo que necesites. En cada plan verás si la página puede publicarse sin pago mensual.",
     ],
     preguntas: [
+      {
+        id: "web-mensualidad",
+        question: "¿Tengo que pagar una mensualidad por la página?",
+        answer:
+          "Si la página solo informa, normalmente no: puede publicarse en un servicio gratuito. Si recibe pedidos o maneja claves, necesita un alojamiento que permita ese uso, y antes de empezar te decimos si tiene algún costo. Los servicios gratuitos son de otras empresas y tienen sus propias reglas y límites; si cambian o tu página crece, se puede pasar a otro.",
+      },
       {
         id: "web-dominio",
         question: "¿Necesito comprar un dominio?",
         answer:
-          "No para empezar: la página puede quedar publicada con una dirección gratuita. Si quieres una dirección propia, como tunegocio.com, el dominio se compra aparte y la página se conecta a él.",
+          "No para empezar: una página que informa puede quedar publicada con una dirección gratuita. Si quieres que la dirección lleve solo el nombre de tu negocio (.com o .com.co), ese nombre se paga aparte, cada año, y la página se conecta a él.",
       },
       {
         id: "web-material",

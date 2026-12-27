@@ -83,38 +83,39 @@ export function Navbar() {
                         className={cn("transition-transform duration-300", serviciosAbierto && "rotate-180")}
                       />
                     </button>
-                    {serviciosAbierto && (
-                      <div
-                        id="menu-servicios"
-                        style={{ "--punto-x": "60px", "--punto-y": "0px" } as React.CSSProperties}
-                        className="se-abre absolute left-0 top-full w-[430px] rounded-[14px] border border-border bg-background p-2 [animation-duration:0.35s]"
+                    {/* Siempre está en el HTML, aunque se vea cerrada: así un
+                        buscador encuentra desde el menú cada página de servicio. */}
+                    <div
+                      id="menu-servicios"
+                      hidden={!serviciosAbierto}
+                      style={{ "--punto-x": "60px", "--punto-y": "0px" } as React.CSSProperties}
+                      className="se-abre absolute left-0 top-full w-[430px] rounded-[14px] border border-border bg-background p-2 [animation-duration:0.35s]"
+                    >
+                      <ul>
+                        {SERVICIOS.map(({ slug, nombre, corto, icono: Icono }) => (
+                          <li key={slug}>
+                            <Link
+                              to={`/servicios/${slug}`}
+                              onClick={() => setServiciosAbierto(false)}
+                              className="focus-ring group flex items-center gap-4 !rounded-[10px] p-3 transition-colors hover:bg-background-alt"
+                            >
+                              <Icono size={22} aria-hidden className="shrink-0 text-primary" />
+                              <span>
+                                <span className="block font-semibold">{nombre}</span>
+                                <span className="block text-[15px] text-foreground-muted">{corto}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        to="/servicios"
+                        onClick={() => setServiciosAbierto(false)}
+                        className="focus-ring mt-1 block !rounded-[10px] border-t border-border p-3 font-semibold text-primary hover:underline"
                       >
-                        <ul>
-                          {SERVICIOS.map(({ slug, nombre, corto, icono: Icono }) => (
-                            <li key={slug}>
-                              <Link
-                                to={`/servicios/${slug}`}
-                                onClick={() => setServiciosAbierto(false)}
-                                className="focus-ring group flex items-center gap-4 !rounded-[10px] p-3 transition-colors hover:bg-background-alt"
-                              >
-                                <Icono size={22} aria-hidden className="shrink-0 text-primary" />
-                                <span>
-                                  <span className="block font-semibold">{nombre}</span>
-                                  <span className="block text-[15px] text-foreground-muted">{corto}</span>
-                                </span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          to="/servicios"
-                          onClick={() => setServiciosAbierto(false)}
-                          className="focus-ring mt-1 block !rounded-[10px] border-t border-border p-3 font-semibold text-primary hover:underline"
-                        >
-                          Comparar los servicios
-                        </Link>
-                      </div>
-                    )}
+                        Comparar los servicios
+                      </Link>
+                    </div>
                   </li>
                 ) : (
                   <li key={link.path}>

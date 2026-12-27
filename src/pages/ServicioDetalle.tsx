@@ -12,6 +12,7 @@ import { DemoAgente } from "@/components/demos/DemoAgente";
 import { DemoApp } from "@/components/demos/DemoApp";
 import { DemoVideo } from "@/components/demos/DemoVideo";
 import { DemoWeb } from "@/components/demos/DemoWeb";
+import { Mensualidad } from "@/components/servicios/Mensualidad";
 import { PlanesWeb } from "@/components/servicios/PlanesWeb";
 import { Cierre } from "@/components/shared/Cierre";
 import { Preguntas } from "@/components/shared/Preguntas";
@@ -296,6 +297,7 @@ export default function ServicioDetalle() {
           <div className="container-page">
             <SectionHeading title={servicio.precioTitulo} description={servicio.precio[0]} />
             <PlanesWeb />
+            <Mensualidad />
           </div>
         ) : (
           <div className="container-page grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
