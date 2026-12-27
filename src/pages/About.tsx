@@ -32,13 +32,13 @@ export default function About() {
     <>
       <SEO
         title="Nosotros"
-        description="TI.MO SOLUTIONS es una empresa colombiana de tecnología, en Chía. Creamos páginas web, aplicativos, agentes de IA y videos, y somos los creadores de DeclaraSinMiedo."
+        description="TI.MO SOLUTIONS (Timo Solutions) es una empresa colombiana de desarrollo de software e inteligencia artificial, en Chía. Creamos páginas web, aplicativos, agentes de IA y videos, y somos los creadores de DeclaraSinMiedo."
         path="/nosotros"
       />
       <EncabezadoPagina
         migas={[{ label: "Nosotros" }]}
         titulo="Hacemos tecnología que se deja entender"
-        entradilla="Somos una empresa colombiana, de Chía. Creamos páginas web, aplicativos, agentes de IA y videos para negocios que quieren avanzar sin enredarse."
+        entradilla="Somos una empresa colombiana de desarrollo de software e inteligencia artificial, de Chía. Creamos páginas web, aplicativos, agentes de IA y videos para negocios que quieren avanzar sin enredarse."
       />
 
       <section className="section-y">

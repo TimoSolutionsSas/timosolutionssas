@@ -21,6 +21,10 @@ export function Footer() {
             <Logo claro className="h-11 w-auto" />
           </Link>
           <p className="mt-6 max-w-[34ch] leading-relaxed text-white/75">{SITE.lema}</p>
+          <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-white/75">
+            Se dice «{SITE.nombreHablado}». Desarrollo de software e inteligencia artificial hecho en Chía,
+            Colombia.
+          </p>
           <SocialLinks className="mt-6" />
         </div>
 

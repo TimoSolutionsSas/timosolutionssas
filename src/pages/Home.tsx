@@ -13,8 +13,8 @@ export function Home() {
   return (
     <>
       <SEO
-        title="Páginas web, aplicativos, agentes de IA y videos"
-        description="Creamos páginas web, aplicativos a la medida, agentes de IA y videos hechos con IA para negocios y empresas. Creadores de DeclaraSinMiedo."
+        title="Desarrollo de software, páginas web, IA y videos"
+        description="Timo Solutions (TI.MO SOLUTIONS): desarrollo de software e inteligencia artificial en Colombia. Páginas web, aplicativos a la medida, agentes de IA y videos con IA."
         path="/"
       />
       <Hero />

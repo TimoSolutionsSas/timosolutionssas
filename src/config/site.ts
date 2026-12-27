@@ -2,6 +2,8 @@ import type { NavLink } from "@/interfaces/navigation";
 
 export const SITE = {
   name: "TI.MO SOLUTIONS",
+  // Así lo dice y lo busca la gente: "Timo", una sola palabra.
+  nombreHablado: "Timo Solutions",
   legalName: "TI.MO SOLUTIONS S.A.S.",
   tagline: "Páginas web, aplicativos, agentes de IA y videos",
   lema: "Toda historia empieza con un punto.",
@@ -9,7 +11,7 @@ export const SITE = {
     "Creamos páginas web, aplicativos a la medida, agentes de IA y videos hechos con IA. Somos los creadores de DeclaraSinMiedo, la aplicación para preparar la declaración de renta.",
   //url: "https://timosolutionssas.github.io/timosolutionssas",
   url: "https://www.timosolutionssas.com",
-  email: "timosolutionssas@hotmail.com",
+  email: "gerencia@timosolutionssas.com",
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || "573203935186",
   address: {
     line: "Conjunto San Valentín, Barrio El Cairo",
