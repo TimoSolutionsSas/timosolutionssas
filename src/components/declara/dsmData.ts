@@ -2,9 +2,10 @@
  * Contenido de la página de DeclaraSinMiedo.
  *
  * Todas las cifras, tablas y afirmaciones vienen de la documentación
- * comercial del producto (docs/comercial, documentos 01 a 03) y del flujo
- * real de pantallas de la aplicación. No hay datos inventados aquí: si algo
- * no está en la documentación, no está en esta página.
+ * comercial del producto y del flujo real de pantallas de la aplicación.
+ * Los precios y la vigencia son los de la app (app/api.py del proyecto
+ * DeclaraSinMiedo) y los del documento DSM-DOC-04 «Planes y precios»: si
+ * cambian allá, se cambian aquí. No hay datos inventados en esta página.
  */
 
 export interface MiedoCiudadano {
@@ -267,15 +268,15 @@ export interface Version {
   destacada: boolean;
 }
 
-/** Documento 03 — las dos versiones. */
+/** Las tres versiones, con los precios de la app (DSM-DOC-04). */
 export const VERSIONES: Version[] = [
   {
-    nombre: "Personal",
-    precio: "$100.000",
+    nombre: "Base",
+    precio: "$200.000",
     vigencia: "3 años de vigencia",
-    porAno: "≈ $33.300 por año",
+    porAno: "≈ $66.700 por año",
     paraQuien: "Una persona natural que declara su propia renta.",
-    alcance: "Las declaraciones del titular de la licencia.",
+    alcance: "Las declaraciones de una sola persona, en un computador.",
     extras: [
       "Extracción de documentos completa",
       "Cruce con exógena completo",
@@ -287,20 +288,35 @@ export const VERSIONES: Version[] = [
     destacada: false,
   },
   {
-    nombre: "Profesional",
+    nombre: "Premium",
     precio: "$1.500.000",
-    vigencia: "4 años de vigencia",
-    porAno: "≈ $375.000 por año",
+    vigencia: "3 años de vigencia",
+    porAno: "≈ $500.000 por año",
     paraQuien: "Contadores, asesores tributarios y quien deba declarar por varias personas.",
-    alcance: "Múltiples contribuyentes, cada uno en su propio expediente cifrado e independiente.",
+    alcance: "Las personas que necesites, cada una en su propio expediente cifrado, en un computador.",
     extras: [
-      "Todo lo de la versión Personal",
+      "Todo lo de la versión Base",
       "Expedientes independientes por persona",
-      "Sin el límite de declaraciones de la versión Personal",
-      "Personalización con logo propio en los reportes",
+      "Sin límite de personas",
+      "Tu logo en la app y en los reportes",
       "Parámetros actualizados cada año gravable",
     ],
     destacada: true,
+  },
+  {
+    nombre: "Empresarial",
+    precio: "$6.000.000",
+    vigencia: "3 años de vigencia",
+    porAno: "≈ $333.300 por equipo al año",
+    paraQuien: "Oficinas contables y empresas que trabajan en varios computadores.",
+    alcance: "Seis computadores, con las personas que necesites en cada uno.",
+    extras: [
+      "Todo lo de la versión Premium",
+      "Seis equipos con una sola compra",
+      "El nombre de la empresa y su NIT en la app",
+      "Parámetros actualizados cada año gravable",
+    ],
+    destacada: false,
   },
 ];
 
@@ -334,7 +350,7 @@ export const PREGUNTAS = [
   {
     pregunta: "¿Esto no deja sin trabajo a los contadores?",
     respuesta:
-      "Al contrario: la versión Profesional está construida para ellos. Lo que automatiza es la parte que un contador no cobra bien y le consume el día — transcribir certificados y comparar cifras. Lo que no automatiza es lo que un cliente sí paga con gusto: el criterio profesional, la interpretación de casos complejos y la firma cuando la ley la exige.",
+      "Al contrario: las versiones Premium y Empresarial están construidas para ellos. Lo que automatiza es la parte que un contador no cobra bien y le consume el día — transcribir certificados y comparar cifras. Lo que no automatiza es lo que un cliente sí paga con gusto: el criterio profesional, la interpretación de casos complejos y la firma cuando la ley la exige.",
   },
   {
     pregunta: "¿Mis datos financieros a dónde van?",
@@ -350,9 +366,9 @@ export const PREGUNTAS = [
 
 /** Documento 03 — cómo se compra y se activa. */
 export const ACTIVACION = [
-  { paso: "Descarga", que: "La persona descarga la aplicación y la usa gratis con sus documentos reales." },
-  { paso: "Decisión", que: "Al llegar al resultado, decide activar la licencia." },
-  { paso: "Identificador del equipo", que: "La aplicación muestra un identificador propio del computador. Se envía junto con el comprobante de pago." },
+  { paso: "Instalador", que: "La persona nos escribe y le enviamos el instalador. La usa gratis con sus documentos reales." },
+  { paso: "Decisión", que: "Al llegar al resultado, decide qué versión comprar." },
+  { paso: "Código del equipo", que: "La aplicación muestra el código propio del computador. Se envía junto con el comprobante de pago." },
   { paso: "Emisión", que: "Se emite un código de activación válido únicamente para ese equipo." },
   { paso: "Activación", que: "Se ingresa el código y el resultado queda disponible de inmediato." },
 ];

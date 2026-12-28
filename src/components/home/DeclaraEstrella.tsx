@@ -12,8 +12,9 @@ import { useEntrada } from "@/utils/entrada";
 import { inclinar } from "@/utils/inclinacion";
 import { useSinMovimiento } from "@/utils/movimiento";
 
-const PERSONAL = VERSIONES[0];
-const PROFESIONAL = VERSIONES[1];
+const BASE = VERSIONES[0];
+const PREMIUM = VERSIONES[1];
+const EMPRESARIAL = VERSIONES[2];
 
 const RAZONES = [
   {
@@ -73,9 +74,9 @@ export function DeclaraEstrella() {
             </ul>
 
             <p className="mt-9 max-w-[58ch] text-[17px] leading-relaxed">
-              Revisar tus documentos es gratis. Para ver el resultado final, la licencia Personal cuesta{" "}
-              <strong className="font-semibold">{PERSONAL.precio}</strong> y dura 3 años. Para contadores
-              está la {PROFESIONAL.nombre}.
+              Revisar tus documentos es gratis. Para ver el resultado final, la licencia {BASE.nombre} cuesta{" "}
+              <strong className="font-semibold">{BASE.precio}</strong> y dura 3 años. Para contadores
+              está la {PREMIUM.nombre}, y para empresas con varios computadores, la {EMPRESARIAL.nombre}.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

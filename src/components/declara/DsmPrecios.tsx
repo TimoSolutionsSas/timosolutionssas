@@ -18,8 +18,8 @@ export function DsmPrecios() {
           Compruébalo con tus propios documentos antes de pagar nada
         </TituloSeccion>
         <p className="mt-4 max-w-[64ch] font-sans text-[17px] leading-relaxed text-[#3f5063]">
-          Cualquiera puede descargar DeclaraSinMiedo y usarlo sin pagar, sin registro y sin límite de
-          tiempo. Lo único reservado es el resultado que viniste a buscar — porque una prueba que no
+          Escríbenos y te enviamos el instalador: usa DeclaraSinMiedo sin pagar, sin registro y sin
+          límite de tiempo. Lo único reservado es el resultado que viniste a buscar — porque una prueba que no
           deja ver nada no convence a nadie, y una que lo entrega todo no deja razón para pagar.
         </p>
 
@@ -54,12 +54,12 @@ export function DsmPrecios() {
           </div>
         </div>
 
-        {/* Las dos versiones */}
+        {/* Las tres versiones */}
         <h3 className="mt-20 font-serif text-[26px] font-semibold leading-snug text-[#071d42] sm:text-[30px]">
           Pago único, sin suscripción y sin cobro por declaración
         </h3>
 
-        <div ref={licencias} className="mt-8 grid gap-6 md:grid-cols-2">
+        <div ref={licencias} className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {VERSIONES.map((v) => (
             <div
               key={v.nombre}
@@ -143,7 +143,7 @@ export function DsmPrecios() {
                 )}
               >
                 <FaWhatsapp size={16} />
-                Consultar licencia {v.nombre}
+                Quiero la {v.nombre}
               </a>
             </div>
           ))}
@@ -153,12 +153,12 @@ export function DsmPrecios() {
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           <p className="max-w-[52ch] border-l-2 border-[#1668d6] pl-5 font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
             Encargarle la declaración a un tercero cuesta entre $150.000 y $400.000{" "}
-            <strong className="font-semibold text-[#071d42]">cada año</strong>. La licencia Personal
-            cuesta $100.000 <strong className="font-semibold text-[#071d42]">una vez</strong> y cubre
+            <strong className="font-semibold text-[#071d42]">cada año</strong>. La licencia Base
+            cuesta {VERSIONES[0].precio} <strong className="font-semibold text-[#071d42]">una vez</strong> y cubre
             tres años — y además te deja entendiendo tu propia declaración.
           </p>
           <p className="max-w-[52ch] border-l-2 border-[#0e7a56] pl-5 font-sans text-[16.5px] leading-relaxed text-[#3f5063]">
-            Para un contador, el retorno de la versión Profesional no está en el ahorro por
+            Para un contador, el retorno de la versión Premium no está en el ahorro por
             declaración sino en la{" "}
             <strong className="font-semibold text-[#071d42]">capacidad</strong>: atender más clientes
             en la misma ventana de tiempo, o dedicar el tiempo liberado a revisar mejor los que ya
