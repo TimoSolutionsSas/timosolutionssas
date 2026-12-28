@@ -300,7 +300,8 @@ p {
   animation: llenar-raya var(--dura, 6s) linear both;
 }
 
-[data-detenida="true"] .raya-escena {
+[data-detenida="true"] .raya-escena,
+:root[data-cine] .raya-escena {
   animation-play-state: paused;
 }
 

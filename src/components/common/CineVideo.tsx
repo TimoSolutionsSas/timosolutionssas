@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { FiX } from "react-icons/fi";
 import { assetUrl } from "@/utils/assetUrl";
 import { puntoDelEvento } from "@/utils/transicionPunto";
-import { videoSegunPantalla } from "@/utils/videoSegunPantalla";
+import { videoFullHd } from "@/utils/videoSegunPantalla";
 
 export interface VideoParaCine {
   src: string;
@@ -28,6 +28,8 @@ export function CineVideo({ video, className, children, etiqueta }: CineVideoPro
   const [abierto, setAbierto] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const origen = useRef({ x: 0, y: 0 });
+  // Se escoge al abrir y no cambia mientras se ve: cambiarla reiniciaría el video.
+  const fuente = useRef("");
 
   useEffect(() => {
     const el = dialogo.current;
@@ -39,13 +41,23 @@ export function CineVideo({ video, className, children, etiqueta }: CineVideoPro
 
     const desplazamiento = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+
+    // Lo de atrás se detiene: así todo el equipo queda para este video, y la
+    // portada no cambia de escena (se llevaría consigo este video a la mitad).
+    document.documentElement.dataset.cine = "";
+    const clips = [...document.querySelectorAll<HTMLVideoElement>("video[loop]")].filter((v) => !v.paused);
+    clips.forEach((v) => v.pause());
+
     return () => {
       document.documentElement.style.overflow = desplazamiento;
+      delete document.documentElement.dataset.cine;
+      clips.forEach((v) => v.play().catch(() => undefined));
     };
   }, [abierto]);
 
   function abrir(evento: MouseEvent<HTMLButtonElement>) {
     origen.current = puntoDelEvento(evento, evento.currentTarget);
+    fuente.current = videoFullHd(video.src);
     setAbierto(true);
   }
 
@@ -77,9 +89,7 @@ export function CineVideo({ video, className, children, etiqueta }: CineVideoPro
                 </button>
               </div>
               <video
-                src={assetUrl(
-                  videoSegunPantalla(video.src, Math.min(window.innerWidth, (window.innerHeight * 9) / 16))
-                )}
+                src={assetUrl(fuente.current)}
                 poster={assetUrl(video.poster)}
                 controls
                 autoPlay
