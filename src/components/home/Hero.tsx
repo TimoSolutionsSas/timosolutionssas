@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { FiPlay } from "react-icons/fi";
 import { WHATSAPP_MESSAGES } from "@/config/site";
 import { SERVICIOS, type ServicioSlug } from "@/data/servicios";
-import { VIDEO_PRINCIPAL } from "@/data/videos";
+import { VIDEO_EMPRESA, VIDEO_PRINCIPAL } from "@/data/videos";
 import { BotonPausa } from "@/components/common/BotonPausa";
 import { CampoDePuntos } from "@/components/common/CampoDePuntos";
 import { CineVideo } from "@/components/common/CineVideo";
@@ -167,13 +167,13 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-6">
             <EnlaceWhatsApp mensaje={WHATSAPP_MESSAGES.general}>Cotizar por WhatsApp</EnlaceWhatsApp>
             <CineVideo
-              video={VIDEO_PRINCIPAL}
+              video={VIDEO_EMPRESA}
               className="focus-ring group inline-flex min-h-[54px] items-center gap-3 !rounded-[10px] px-4 text-[17px] font-semibold transition-colors hover:text-primary"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-action text-white transition-transform duration-300 group-hover:scale-110">
                 <FiPlay size={16} className="ml-0.5" aria-hidden />
               </span>
-              Ver el video ({VIDEO_PRINCIPAL.duracion})
+              Mira qué hacemos ({VIDEO_EMPRESA.duracion})
             </CineVideo>
           </div>
         </div>

@@ -97,6 +97,15 @@ export function DeclaraEstrella() {
               La prueba gratuita abre en tu navegador, sin instalar nada: te dice si debes declarar
               renta y cuál es tu fecha límite.
             </p>
+            <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[#c3d6ef]">
+              <Link
+                to="/declarasinmiedo#reforma"
+                className="focus-ring font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+              >
+                Qué cambia en tu renta con la reforma
+              </Link>{" "}
+              (Ley 2646), con cifras y en video.
+            </p>
             <p className="mt-6 text-[14.5px] text-[#9fb8d8]">
               Aplicación independiente: no es un servicio de la DIAN.
             </p>

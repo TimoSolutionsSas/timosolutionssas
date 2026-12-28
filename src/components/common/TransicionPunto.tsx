@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { precargarRuta } from "@/paginas";
 import { abrirDesdePunto, puedeAbrirDesdePunto, puntoDelEvento } from "@/utils/transicionPunto";
+import { irAlInicio } from "@/utils/irAlInicio";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -63,7 +64,7 @@ export function TransicionPunto() {
 
       abrirDesdePunto(origen, () => {
         flushSync(() => navigate(`${pathname.slice(BASE.length) || "/"}${search}${hash}`));
-        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        irAlInicio(hash);
       });
     }
 

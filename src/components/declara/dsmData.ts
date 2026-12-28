@@ -356,3 +356,35 @@ export const ACTIVACION = [
   { paso: "Emisión", que: "Se emite un código de activación válido únicamente para ese equipo." },
   { paso: "Activación", que: "Se ingresa el código y el resultado queda disponible de inmediato." },
 ];
+
+/**
+ * Cambios de la Ley 2646 de 2026 en la renta de personas naturales. Los pesos
+ * salen de multiplicar por la UVT 2027 que propuso la DIAN ($55.673): cuando
+ * salga la definitiva, hay que revisar esta tabla y la nota de DsmReforma.
+ */
+export const CAMBIOS_REFORMA = [
+  {
+    que: "Ingresos desde los que debes declarar",
+    detalle: "Todo lo que recibes en el año, antes de descuentos.",
+    antes: { pesos: "$77,9 millones", uvt: "1.400 UVT" },
+    ahora: { pesos: "$57,9 millones", uvt: "1.040 UVT" },
+  },
+  {
+    que: "Desde dónde se empieza a pagar",
+    detalle: "Lo que queda después de los descuentos. El primer tramo paga el 9 % de lo que se pase.",
+    antes: { pesos: "$60,7 millones", uvt: "1.090 UVT" },
+    ahora: { pesos: "$40,1 millones", uvt: "720 UVT" },
+  },
+  {
+    que: "Parte del sueldo que la ley no cobra",
+    detalle: "Es el 25 %, hasta este tope al año.",
+    antes: { pesos: "$44 millones", uvt: "790 UVT" },
+    ahora: { pesos: "$35,1 millones", uvt: "630 UVT" },
+  },
+  {
+    que: "Descuento por cada persona a tu cargo",
+    detalle: "Al año, hasta por cuatro personas.",
+    antes: { pesos: "$4 millones", uvt: "72 UVT" },
+    ahora: { pesos: "$2,2 millones", uvt: "40 UVT" },
+  },
+];

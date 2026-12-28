@@ -44,6 +44,28 @@ export const OCASIONES = [
   "Contar una historia",
 ];
 
+/** Qué hace la empresa, en una sola historia: los cuatro servicios. */
+export const VIDEO_EMPRESA = {
+  src: "/videos/caballero-del-chiguiro.mp4",
+  poster: "/images/posters/caballero-del-chiguiro.webp",
+  titulo: "El caballero del chigüiro",
+  resumen: "Una página web, un aplicativo, un agente de IA y varios videos, contados en una aventura.",
+  duracion: "1:23",
+  duracionIso: "PT1M23S",
+  fecha: "2026-12-27",
+};
+
+/** La Ley 2646 y lo que hace DeclaraSinMiedo. Si cambia la UVT 2027 propuesta, hay que revisarlo. */
+export const VIDEO_REFORMA = {
+  src: "/videos/dsm-la-reforma-ya-es-ley.mp4",
+  poster: "/images/posters/dsm-la-reforma-ya-es-ley.webp",
+  titulo: "La reforma, paso a paso",
+  resumen: "El ejemplo de una empleada, con cifras, y todo lo que hace DeclaraSinMiedo por ti.",
+  duracion: "1:24",
+  duracionIso: "PT1M24S",
+  fecha: "2026-12-27",
+};
+
 export const VIDEO_PRINCIPAL = {
   src: "/videos/todo-empieza-con-un-punto.mp4",
   poster: "/images/posters/todo-empieza-con-un-punto.webp",
@@ -51,7 +73,7 @@ export const VIDEO_PRINCIPAL = {
   duracion: "1:44",
   duracionIso: "PT1M44S",
   fecha: "2026-12-24",
-  descripcion:
+  resumen:
     "La historia de un barrio contada en varios estilos de video: dibujo a mano, 3D de producto, papel recortado, plastilina y maqueta explicativa.",
 };
 
@@ -63,6 +85,7 @@ export const VIDEOS_DECLARA = [
     resumen: "Qué pasa cuando sale la caja con todos los certificados.",
     duracion: "0:40",
     duracionIso: "PT40S",
+    fecha: "2026-12-24",
   },
   {
     src: "/videos/dsm-la-dian-ya-sabe.mp4",
@@ -71,6 +94,7 @@ export const VIDEOS_DECLARA = [
     resumen: "Para qué sirve comparar tus papeles con la información exógena.",
     duracion: "0:36",
     duracionIso: "PT36S",
+    fecha: "2026-12-24",
   },
   {
     src: "/videos/dsm-tus-datos-en-casa.mp4",
@@ -79,5 +103,6 @@ export const VIDEOS_DECLARA = [
     resumen: "Dónde queda tu información cuando haces la declaración.",
     duracion: "0:39",
     duracionIso: "PT39S",
+    fecha: "2026-12-24",
   },
 ];

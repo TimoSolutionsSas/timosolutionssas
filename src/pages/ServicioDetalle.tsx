@@ -26,6 +26,7 @@ import { SERVICIOS, servicioPorSlug, type Servicio, type ServicioSlug } from "@/
 import { VIDEO_PRINCIPAL } from "@/data/videos";
 import { NotFound } from "@/pages/NotFound";
 import { assetUrl } from "@/utils/assetUrl";
+import { videoParaBuscadores } from "@/utils/videoParaBuscadores";
 import { useEntrada } from "@/utils/entrada";
 import { inclinar } from "@/utils/inclinacion";
 
@@ -202,15 +203,7 @@ function datosEstructurados(s: Servicio) {
   return {
     "@graph": [
       servicio,
-      {
-        "@type": "VideoObject",
-        name: VIDEO_PRINCIPAL.titulo,
-        description: VIDEO_PRINCIPAL.descripcion,
-        thumbnailUrl: `${SITE.url}${VIDEO_PRINCIPAL.poster}`,
-        contentUrl: `${SITE.url}${VIDEO_PRINCIPAL.src}`,
-        uploadDate: VIDEO_PRINCIPAL.fecha,
-        duration: VIDEO_PRINCIPAL.duracionIso,
-      },
+      videoParaBuscadores(VIDEO_PRINCIPAL),
     ],
   };
 }

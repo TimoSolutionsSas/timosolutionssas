@@ -8,6 +8,8 @@ import { Cierre } from "@/components/shared/Cierre";
 import { Preguntas } from "@/components/shared/Preguntas";
 import { Proceso } from "@/components/shared/Proceso";
 import { PREGUNTAS_GENERALES } from "@/data/servicios";
+import { VIDEO_EMPRESA } from "@/data/videos";
+import { videoParaBuscadores } from "@/utils/videoParaBuscadores";
 
 export function Home() {
   return (
@@ -16,6 +18,7 @@ export function Home() {
         title="Desarrollo de software, páginas web, IA y videos"
         description="Timo Solutions (TI.MO SOLUTIONS): desarrollo de software e inteligencia artificial en Colombia. Páginas web, aplicativos a la medida, agentes de IA y videos con IA."
         path="/"
+        jsonLd={videoParaBuscadores(VIDEO_EMPRESA)}
       />
       <Hero />
       <DeclaraEstrella />

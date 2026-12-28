@@ -12,12 +12,14 @@ import { DsmRecorrido } from "@/components/declara/DsmRecorrido";
 import { DsmProducto } from "@/components/declara/DsmProducto";
 import { DsmConfianza } from "@/components/declara/DsmConfianza";
 import { DsmPrecios } from "@/components/declara/DsmPrecios";
+import { DsmReforma } from "@/components/declara/DsmReforma";
 import { DsmVideos } from "@/components/declara/DsmVideos";
 import { VERSIONES } from "@/components/declara/dsmData";
 import { buildWhatsAppUrl, SITE } from "@/config/site";
-import { VIDEOS_DECLARA } from "@/data/videos";
+import { VIDEO_REFORMA, VIDEOS_DECLARA } from "@/data/videos";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { cn } from "@/utils/cn";
+import { videoParaBuscadores } from "@/utils/videoParaBuscadores";
 
 /** El producto, sus precios y sus videos, para los buscadores. */
 const DATOS_ESTRUCTURADOS = {
@@ -50,15 +52,7 @@ const DATOS_ESTRUCTURADOS = {
       offers: { "@type": "Offer", price: "0", priceCurrency: "COP" },
       publisher: { "@id": `${SITE.url}/#empresa` },
     },
-    ...VIDEOS_DECLARA.map((v) => ({
-      "@type": "VideoObject",
-      name: v.titulo,
-      description: v.resumen,
-      thumbnailUrl: `${SITE.url}${v.poster}`,
-      contentUrl: `${SITE.url}${v.src}`,
-      uploadDate: "2026-12-24",
-      duration: v.duracionIso,
-    })),
+    ...[VIDEO_REFORMA, ...VIDEOS_DECLARA].map(videoParaBuscadores),
   ],
 };
 
@@ -128,6 +122,7 @@ export default function DeclaraSinMiedo() {
 
       <main>
         <DsmHero />
+        <DsmReforma />
         <DsmVideos />
         <DsmProblema />
         <DsmBisagra />

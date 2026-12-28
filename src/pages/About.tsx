@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/common/SEO";
+import { CineVideo } from "@/components/common/CineVideo";
 import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
+import { MiniaturaVideo } from "@/components/common/MiniaturaVideo";
 import { TituloSeccion } from "@/components/common/TituloSeccion";
 import { Cierre } from "@/components/shared/Cierre";
+import { VIDEO_EMPRESA } from "@/data/videos";
 import { useEntrada } from "@/utils/entrada";
+import { inclinar } from "@/utils/inclinacion";
 
 const PRINCIPIOS = [
   {
@@ -42,8 +46,8 @@ export default function About() {
       />
 
       <section className="section-y">
-        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-          <TituloSeccion className="self-start lg:sticky lg:top-28">Nuestra historia</TituloSeccion>
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_300px] lg:grid-rows-[auto_1fr] lg:gap-x-20">
+          <TituloSeccion className="self-start">Nuestra historia</TituloSeccion>
           <div ref={historia} className="entradilla flex max-w-[62ch] flex-col gap-5">
             <p>
               Empezamos reparando y mejorando computadores en Chía. Ahí aprendimos lo más importante: la
@@ -63,6 +67,17 @@ export default function About() {
             <Link to="/declarasinmiedo" className="enlace self-start text-lg">
               Conocer DeclaraSinMiedo
             </Link>
+          </div>
+          <div {...inclinar(9)} className="se-inclina w-full max-w-[300px] self-start lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <CineVideo
+              video={VIDEO_EMPRESA}
+              etiqueta={`Ver el video ${VIDEO_EMPRESA.titulo}, ${VIDEO_EMPRESA.duracion}`}
+              className="focus-ring group block w-full !rounded-[18px] text-left"
+            >
+              <MiniaturaVideo video={VIDEO_EMPRESA} />
+              <span className="titulo-3 mt-4 block">Mira qué hacemos</span>
+              <span className="mt-1.5 block leading-relaxed text-foreground-muted">{VIDEO_EMPRESA.resumen}</span>
+            </CineVideo>
           </div>
         </div>
       </section>
