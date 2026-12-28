@@ -4,7 +4,10 @@ export const SITE = {
   name: "TI.MO SOLUTIONS",
   // Así lo dice y lo busca la gente: "Timo", una sola palabra.
   nombreHablado: "Timo Solutions",
-  legalName: "TI.MO SOLUTIONS S.A.S.",
+  // Quien responde ante la ley. Mientras la sociedad no esté inscrita en la
+  // Cámara de Comercio, es la persona natural que trabaja con la marca.
+  legalName: "Jonny Alejandro Timote Moya",
+  nit: "1192799126-7",
   tagline: "Páginas web, aplicativos, agentes de IA y videos",
   lema: "Toda historia empieza con un punto.",
   description:

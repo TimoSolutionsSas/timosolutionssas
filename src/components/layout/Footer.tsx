@@ -117,7 +117,7 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div className="container-page flex flex-col justify-between gap-2 py-6 text-[15px] text-white/70 sm:flex-row sm:items-center sm:pr-28">
           <p>
-            © {new Date().getFullYear()} {SITE.legalName}
+            © {new Date().getFullYear()} {SITE.name}
           </p>
           <p>
             {SITE.address.city}, {SITE.address.region}, {SITE.address.country}

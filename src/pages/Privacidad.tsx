@@ -4,7 +4,7 @@ import { EncabezadoPagina } from "@/components/common/EncabezadoPagina";
 import { SITE } from "@/config/site";
 import { FORMULARIO_CONECTADO } from "@/services/contactService";
 
-const VIGENCIA = "24 de diciembre de 2026";
+const VIGENCIA = "28 de diciembre de 2026";
 
 function Apartado({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -20,7 +20,7 @@ export default function Privacidad() {
     <>
       <SEO
         title="Política de tratamiento de datos personales"
-        description="Qué datos recoge TI.MO SOLUTIONS S.A.S. en su sitio web, para qué los usa y cómo puedes consultarlos, corregirlos o pedir que se borren."
+        description="Qué datos recoge TI.MO SOLUTIONS en su sitio web, para qué los usa y cómo puedes consultarlos, corregirlos o pedir que se borren."
         path="/privacidad"
       />
       <EncabezadoPagina
@@ -32,7 +32,8 @@ export default function Privacidad() {
       <div className="container-page section-y flex max-w-[1240px] flex-col gap-11 text-[17px] leading-relaxed [&>*]:max-w-[72ch]">
         <Apartado titulo="Quién es el responsable">
           <p>
-            {SITE.legalName}, con domicilio en {SITE.address.full}. Correo:{" "}
+            {SITE.legalName}, persona natural con NIT {SITE.nit}, que trabaja con la marca {SITE.name}, con
+            domicilio en {SITE.address.full}. Correo:{" "}
             <a href={`mailto:${SITE.email}`} className="enlace">
               {SITE.email}
             </a>

@@ -203,7 +203,7 @@ export default function Contact() {
                         className="focus-ring mt-1 h-5 w-5 shrink-0 accent-[#0a5fb4]"
                       />
                       <label htmlFor={idConsentimiento} className="leading-snug">
-                        Autorizo a {SITE.legalName} a usar estos datos para responder mi solicitud, según la{" "}
+                        Autorizo a {SITE.legalName} ({SITE.name}) a usar estos datos para responder mi solicitud, según la{" "}
                         <Link to="/privacidad" className="enlace">
                           política de tratamiento de datos
                         </Link>

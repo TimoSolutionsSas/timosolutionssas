@@ -166,7 +166,7 @@ export default function DeclaraSinMiedo() {
             <div className="mt-16 border-t border-white/15 pt-8">
               <p className="font-sans text-[15px] leading-relaxed text-[#8fa8c6]">
                 DeclaraSinMiedo es una aplicación independiente: no es un servicio de la DIAN ni tiene
-                relación con ella. Es un producto de {SITE.legalName} — Jonny Alejandro Timote Moya, CEO,
+                relación con ella. Es un producto de {SITE.name} — Jonny Alejandro Timote Moya, CEO,
                 fundador y desarrollador. Las pantallas mostradas en esta página son representaciones
                 ilustrativas del flujo de la aplicación con cifras de ejemplo; no corresponden a
                 ningún contribuyente real. Precios en pesos colombianos.
