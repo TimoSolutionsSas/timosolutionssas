@@ -66,6 +66,17 @@ export const VIDEO_REFORMA = {
   fecha: "2026-12-27",
 };
 
+/** Cómo se descarga la exógena en el portal de la DIAN. Si la DIAN cambia sus pantallas, hay que revisarlo. */
+export const VIDEO_EXOGENA = {
+  src: "/videos/dsm-descarga-tu-exogena.mp4",
+  poster: "/images/posters/dsm-descarga-tu-exogena.webp",
+  titulo: "Descarga tu exógena",
+  resumen: "Qué necesitas y cómo bajar de la DIAN el Excel con lo que otros le reportaron sobre ti.",
+  duracion: "1:26",
+  duracionIso: "PT1M26S",
+  fecha: "2026-12-29",
+};
+
 export const VIDEO_PRINCIPAL = {
   src: "/videos/todo-empieza-con-un-punto.mp4",
   poster: "/images/posters/todo-empieza-con-un-punto.webp",

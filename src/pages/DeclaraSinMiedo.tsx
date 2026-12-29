@@ -13,10 +13,11 @@ import { DsmProducto } from "@/components/declara/DsmProducto";
 import { DsmConfianza } from "@/components/declara/DsmConfianza";
 import { DsmPrecios } from "@/components/declara/DsmPrecios";
 import { DsmReforma } from "@/components/declara/DsmReforma";
+import { DsmExogena } from "@/components/declara/DsmExogena";
 import { DsmVideos } from "@/components/declara/DsmVideos";
 import { VERSIONES } from "@/components/declara/dsmData";
 import { buildWhatsAppUrl, SITE } from "@/config/site";
-import { VIDEO_REFORMA, VIDEOS_DECLARA } from "@/data/videos";
+import { VIDEO_EXOGENA, VIDEO_REFORMA, VIDEOS_DECLARA } from "@/data/videos";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { cn } from "@/utils/cn";
 import { videoParaBuscadores } from "@/utils/videoParaBuscadores";
@@ -52,7 +53,7 @@ const DATOS_ESTRUCTURADOS = {
       offers: { "@type": "Offer", price: "0", priceCurrency: "COP" },
       publisher: { "@id": `${SITE.url}/#empresa` },
     },
-    ...[VIDEO_REFORMA, ...VIDEOS_DECLARA].map(videoParaBuscadores),
+    ...[VIDEO_REFORMA, VIDEO_EXOGENA, ...VIDEOS_DECLARA].map(videoParaBuscadores),
   ],
 };
 
@@ -124,6 +125,7 @@ export default function DeclaraSinMiedo() {
         <DsmHero />
         <DsmReforma />
         <DsmVideos />
+        <DsmExogena />
         <DsmProblema />
         <DsmBisagra />
         <DsmRecorrido />
