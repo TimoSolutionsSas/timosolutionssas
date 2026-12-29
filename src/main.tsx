@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { precargarRuta } from "./paginas";
+import { sostenerSeccionDelEnlace } from "./utils/irAlInicio";
 import "./styles/globals.css";
 
 function montar() {
@@ -10,6 +11,7 @@ function montar() {
       <App />
     </React.StrictMode>
   );
+  sostenerSeccionDelEnlace();
 }
 
 // El HTML de la ruta ya está en pantalla. Se espera el archivo de la página
